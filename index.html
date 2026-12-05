@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="carbon">
+<title>Công cụ Giao nhiệm vụ KPI (QĐ 219, 186 &amp; Quy chế 220) — Trường THPT Nho Quan B 2026–2027</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+  --primary: #0f62fe;
+  --on-primary: #ffffff;
+  --primary-hover: #0043ce;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --tertiary-container: #defbe6;
+  --error: #da1e28;
+  --error-container: #fff1f1;
+  --on-error: #ffffff;
+  --warning: #b28600;
+  --warning-container: #fdf4d7;
+  --positive: #198038;
+  --focus: #0f62fe;
+  --doc-paper: #ffffff;
+  --doc-ink: #000000;
+  --doc-desk: #d8dce3;
+  --doc-shadow: 0 4px 18px rgb(0 0 0 / 0.14);
+
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+  --font-doc: 'Times New Roman', Times, serif;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  --display-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --headline-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+  --subhead-size: 1rem;
+  --body-size: 0.9375rem;
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; background: var(--background); color: var(--on-surface); font-family: var(--font-body); font-size: var(--body-size); line-height: 1.5; }
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+.app-header {
+  background: var(--background);
+  border-bottom: var(--rule);
+  padding: var(--space-md) var(--space-lg);
+}
+.app-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.mono-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+.app-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.2;
+  margin: 0;
+}
+.app-title strong { font-weight: 600; }
+.app-sub {
+  margin: var(--space-xs) 0 0 0;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Score Status Bar */
+.kpi-strip {
+  background: var(--surface-container-low);
+  border-bottom: var(--rule);
+  padding: var(--space-sm) var(--space-lg);
+}
+.kpi-strip-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+.axis-tile {
+  background: var(--background);
+  border-bottom: 2px solid var(--outline-variant);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.axis-tile.total-tile {
+  border-bottom: var(--indicator);
+  background: var(--background);
+}
+.axis-tile.is-ok { border-bottom-color: var(--tertiary); }
+.axis-tile.is-warn { border-bottom-color: var(--error); }
+.axis-tile-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0.04em;
+}
+.axis-tile-val {
+  font-family: var(--font-label);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  margin-top: var(--space-xs);
+}
+.axis-tile-sub {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+/* Main workspace grid */
+.workspace-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.workspace-grid * { min-width: 0; }
+
+.builder-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.panel {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-top: var(--rule);
+}
+.panel .panel-nested {
+  background: var(--surface-container-high);
+  padding: var(--space-md);
+  margin-top: var(--space-sm);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: var(--rule);
+}
+.panel-title {
+  margin: 0;
+  font-size: var(--headline-size);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.step-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 2px var(--space-sm);
+  border-radius: var(--rounded-full);
+  white-space: nowrap;
+}
+
+/* Form controls */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+.form-full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: var(--space-xs); }
+.field label {
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.field input[type="text"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  color: var(--on-surface);
+  border: 0;
+  border-bottom: var(--field-rule);
+  border-radius: 0;
+  transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.field select { padding-right: var(--space-xl); }
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.gvcn-box {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-md);
+  border-left: 3px solid var(--primary);
+  margin-top: var(--space-md);
+}
+.gvcn-box .field label { color: var(--on-primary-container); font-weight: 600; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--background); color: var(--primary); border-color: var(--primary); }
+.btn-secondary:hover { background: var(--primary-container); color: var(--on-primary-container); }
+.btn-ghost { background: transparent; color: var(--primary); }
+.btn-ghost:hover { background: var(--surface-container-high); }
+.btn-danger { background: transparent; color: var(--error); border-color: var(--error); }
+.btn-danger:hover { background: var(--error-container); }
+.btn-sm { min-height: 34px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem; }
+
+/* Presets */
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+/* Checklists */
+.kiemnhiem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: var(--background);
+  border: var(--rule);
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.check-card:hover { background: var(--surface-container-high); }
+.check-card.is-checked {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.check-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.check-card-text { font-size: 0.8125rem; line-height: 1.35; }
+.check-card-code {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+}
+
+/* Axis tabs and task rows */
+.axis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: var(--rule);
+  margin-bottom: var(--space-md);
+  gap: 2px;
+}
+.axis-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: var(--space-sm) var(--space-sm);
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  min-height: 40px;
+}
+.axis-tab.is-active {
+  color: var(--on-surface);
+  font-weight: 600;
+  border-bottom: var(--indicator);
+}
+.task-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.task-row {
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-sm);
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 82px;
+  gap: var(--space-sm);
+  align-items: start;
+}
+.task-row.is-selected { border-left: 3px solid var(--primary); }
+.task-row.is-inactive { opacity: 0.65; }
+.task-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); }
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: 2px;
+}
+.code-badge {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  background: var(--surface-container-low);
+  padding: 1px 6px;
+  color: var(--on-surface);
+}
+.star-toggle {
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+}
+.star-toggle.is-star {
+  background: var(--warning-container);
+  border-color: var(--warning);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.task-name { font-size: 0.85rem; font-weight: 600; margin: 0 0 2px 0; }
+.task-desc { font-size: 0.75rem; color: var(--on-surface-variant); margin: 0; }
+.task-pts-box { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+.task-pts-input {
+  width: 74px;
+  min-height: 34px;
+  text-align: right;
+  font-family: var(--font-label);
+  padding: 4px 6px;
+  background: var(--surface-container-low);
+  border: 0;
+  border-bottom: var(--field-rule);
+}
+.task-pts-max { font-family: var(--font-label); font-size: 0.7rem; color: var(--on-surface-variant); }
+
+/* Custom duties list */
+.custom-chip-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm); }
+.custom-duty-item {
+  background: var(--background);
+  border: var(--rule);
+  border-left: 3px solid var(--data-2);
+  padding: var(--space-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Status notification strip */
+.status-banner {
+  background: var(--surface-container);
+  border-left: 3px solid var(--primary);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.status-banner.is-success { border-left-color: var(--tertiary); background: var(--tertiary-container); }
+.status-banner.is-error { border-left-color: var(--error); background: var(--error-container); }
+
+/* Document Preview Column */
+.preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.export-toolbar {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-top: var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.export-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.preview-desk {
+  background: var(--doc-desk);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  overflow-x: auto;
+  align-items: center;
+}
+
+/* A4 Paper simulation */
+.a4-page {
+  background: var(--doc-paper);
+  color: var(--doc-ink);
+  font-family: var(--font-doc);
+  font-size: 12.5pt;
+  line-height: 1.42;
+  box-shadow: var(--doc-shadow);
+  box-sizing: border-box;
+}
+.a4-portrait {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm 18mm 18mm 24mm;
+}
+.a4-landscape {
+  width: 297mm;
+  min-height: 210mm;
+  padding: 12mm 14mm 14mm 14mm;
+  font-size: 10pt;
+  line-height: 1.32;
+}
+.doc-header-table { width: 100%; border-collapse: collapse; margin-bottom: 10pt; }
+.doc-header-table td { vertical-align: top; text-align: center; padding: 0; }
+.doc-org-sub { font-size: 11.5pt; font-weight: 400; text-transform: uppercase; }
+.doc-org-main { font-size: 12pt; font-weight: 700; text-transform: uppercase; }
+.doc-motto-top { font-size: 11.5pt; font-weight: 700; text-transform: uppercase; }
+.doc-motto-sub { font-size: 12pt; font-weight: 700; }
+.doc-rule-short { width: 42%; height: 1px; background: var(--doc-ink); margin: 3pt auto 4pt auto; }
+.doc-so-qd { font-size: 11.5pt; margin-top: 4pt; }
+.doc-date-ital { font-size: 11.5pt; font-style: italic; margin-top: 4pt; }
+.doc-title-center { text-align: center; margin: 12pt 0 10pt 0; }
+.doc-title-main { font-size: 14pt; font-weight: 700; text-transform: uppercase; margin: 0; }
+.doc-title-sub { font-size: 12pt; font-weight: 700; font-style: italic; margin: 3pt 0 0 0; }
+.doc-auth-line { text-align: center; font-size: 12.5pt; font-weight: 700; text-transform: uppercase; margin: 8pt 0; }
+.doc-cancu p { margin: 2pt 0; font-style: italic; text-align: justify; text-indent: 22pt; font-size: 12pt; }
+.doc-dieu p { margin: 4pt 0; text-align: justify; font-size: 12pt; }
+.doc-dieu .indent { text-indent: 22pt; }
+.doc-bullets { margin: 4pt 0 6pt 18pt; padding: 0; list-style: none; }
+.doc-bullets li { margin: 2pt 0; font-size: 12pt; }
+.doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 16pt; }
+.doc-sign-table td { vertical-align: top; padding: 2pt 6pt; font-size: 11.5pt; }
+.doc-sign-right { text-align: center; width: 48%; }
+
+/* Landscape Table 9 Columns */
+.bm02-title { text-align: center; margin: 6pt 0 6pt 0; }
+.bm02-title h2 { font-size: 12.5pt; font-weight: 700; text-transform: uppercase; margin: 0; }
+.bm02-title p { font-size: 10pt; font-style: italic; margin: 2pt 0 0 0; }
+.bm02-info { font-size: 10pt; margin-bottom: 6pt; }
+.bm02-info p { margin: 2pt 0; }
+.bm02-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.bm02-table th, .bm02-table td {
+  border: 1px solid var(--doc-ink);
+  padding: 3.5pt 4pt;
+  vertical-align: top;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-size: 9pt;
+}
+.bm02-table th { text-align: center; font-weight: 700; vertical-align: middle; background: var(--surface-container-low); }
+.bm02-table .tr-axis td { font-weight: 700; background: var(--surface-container-low); }
+.bm02-table .tr-total td { font-weight: 700; background: var(--surface-container-high); }
+.bm02-note { font-size: 9pt; font-style: italic; margin-top: 6pt; text-align: justify; }
+.bm02-sign-table { width: 100%; border-collapse: collapse; margin-top: 10pt; }
+.bm02-sign-table td { width: 33.33%; text-align: center; vertical-align: top; font-size: 10pt; padding: 2pt 6pt; }
+
+.page-label-pill {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  background: var(--on-surface);
+  color: var(--background);
+  padding: 3px 10px;
+  align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hidden { display: none !important; }
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+  .kpi-strip-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .workspace-grid { padding: var(--space-sm); }
+  .kpi-strip-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid, .kiemnhiem-grid { grid-template-columns: 1fr; }
+  .preview-desk { padding: var(--space-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print / PDF A4 portrait + landscape named pages */
+@page { margin: 0; }
+@page pagePortrait { size: A4 portrait; margin: 0; }
+@page pageLandscape { size: A4 landscape; margin: 0; }
+
+@media print {
+  body { background: var(--doc-paper); }
+  .no-print { display: none !important; }
+  .workspace-grid { display: block; padding: 0; max-width: none; }
+  .preview-desk { background: var(--doc-paper); padding: 0; gap: 0; overflow: visible; display: block; }
+  .page-label-pill { display: none !important; }
+  .a4-page { box-shadow: none; margin: 0; }
+  .a4-portrait { page: pagePortrait; page-break-after: always; break-after: page; width: 210mm; min-height: 296mm; }
+  .a4-landscape { page: pageLandscape; width: 297mm; min-height: 209mm; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="app-header-inner">
+    <div>
+      <p class="mono-kicker">TRƯỜNG THPT NHO QUAN B · NĂM HỌC 2026–2027 · QĐ 219, QĐ 186 &amp; QUY CHẾ 220</p>
+      <h1 class="app-title">Công cụ <strong>KPI Giao nhiệm vụ</strong> Viên chức &amp; Giáo viên</h1>
+      <p class="app-sub">Khai báo thông tin, chọn vị trí và nhiệm vụ kiêm nhiệm để tự động cân đối đủ 70,00 điểm trên 6 trục và sinh Quyết định kèm Biểu mẫu 02 chuẩn 2 khổ A4.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="rebalanceAllAxes(true)">Cân đối đủ 70,00 điểm</button>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-reset-form" onclick="handleResetForm(this)">Đặt lại mẫu</button>
+    </div>
+  </div>
+</header>
+
+<section class="kpi-strip no-print" aria-label="Bảng cân đối điểm 6 trục KPI">
+  <div class="kpi-strip-inner" id="kpi-strip-inner">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<main class="workspace-grid">
+  <!-- LEFT: INPUT & TASK BUILDER -->
+  <section class="builder-col no-print" aria-label="Khu vực khai báo và chọn nhiệm vụ">
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <span id="status-text"></span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="hideStatus()">Đóng</button>
+    </div>
+
+    <!-- Step 1: Personal Info -->
+    <article class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">1. Khai báo thông tin cá nhân &amp; văn bản</h2>
+        <span class="step-tag">Bước 1</span>
+      </div>
+
+      <p class="mono-kicker">Mẫu điền nhanh tham khảo</p>
+      <div class="preset-row">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadPreset('gv_cn_doan')">GV Công nghệ + Bí thư Đoàn + GVCN</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadPreset('ttcm_toantin')">Tổ trưởng CM Toán - Tin</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadPreset('gv_toan_12')">GV Toán 12 + Ôn TN + HSG</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadPreset('pht')">Phó Hiệu trưởng</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadPreset('van_phong')">Viên chức Văn phòng</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="inp-fullname">Họ và tên viên chức</label>
+          <input type="text" id="inp-fullname" oninput="onFieldChange()" placeholder="Ví dụ: Bùi Thị Lệ Quyên">
+        </div>
+        <div class="field">
+          <label for="inp-gender">Danh xưng trong Quyết định</label>
+          <select id="inp-gender" onchange="onFieldChange()">
+            <option value="Ông">Ông</option>
+            <option value="Bà">Bà</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inp-dept">Tổ chuyên môn / Tổ Văn phòng</label>
+          <select id="inp-dept" onchange="onDeptChange()">
+            <option value="Tổ Toán - Tin">Tổ Toán - Tin</option>
+            <option value="Tổ Ngữ văn">Tổ Ngữ văn</option>
+            <option value="Tổ Lý - Địa - Sinh - Công nghệ">Tổ Lý - Địa - Sinh - Công nghệ</option>
+            <option value="Tổ Hóa - Sinh - KTNN">Tổ Hóa - Sinh - KTNN</option>
+            <option value="Tổ Tiếng Anh">Tổ Tiếng Anh</option>
+            <option value="Tổ Sử - GDCD - GDTC - QP">Tổ Sử - GDCD - GDTC - QP</option>
+            <option value="Tổ Văn phòng">Tổ Văn phòng</option>
+            <option value="Ban Giám hiệu">Ban Giám hiệu</option>
+            <option value="__custom__">Nhập tên tổ khác…</option>
+          </select>
+        </div>
+        <div class="field hidden" id="wrap-dept-custom">
+          <label for="inp-dept-custom">Tên đơn vị / tổ khác</label>
+          <input type="text" id="inp-dept-custom" oninput="onFieldChange()" placeholder="Nhập tên tổ">
+        </div>
+
+        <div class="field form-full">
+          <label for="inp-role">Vị trí việc làm / Chức vụ (theo QĐ 219/QĐ-THPTNQB)</label>
+          <select id="inp-role" onchange="onRoleChange()">
+            <optgroup label="Quản lý đơn vị &amp; Quản lý bộ phận">
+              <option value="PHT">Phó Hiệu trưởng (VCQL 02/GD-THPT - Bậc 3 / Bậc 4)</option>
+              <option value="TTCM">Tổ trưởng tổ chuyên môn (VCQL 03/GD-THPT)</option>
+              <option value="TPCM">Tổ phó tổ chuyên môn (VCQL 04/GD-THPT)</option>
+              <option value="TTVP">Tổ trưởng Tổ Văn phòng (VCQL 03/VP-THPT)</option>
+              <option value="TPVP">Tổ phó Tổ Văn phòng (VCQL 04/VP-THPT)</option>
+            </optgroup>
+            <optgroup label="Chuyên môn, nghiệp vụ">
+              <option value="GV3" selected>Giáo viên THPT Bậc 3 (CMNV 01/GD-THPT)</option>
+              <option value="GV4">Giáo viên THPT Bậc 4 (CMNV 01/GD-THPT)</option>
+              <option value="QLCL">Quản lý chất lượng giáo dục (Bậc 3)</option>
+            </optgroup>
+            <optgroup label="Viên chức hỗ trợ (Phụ lục 4 QĐ 219)">
+              <option value="HT_KHUYETTAT">Hỗ trợ giáo dục người khuyết tật</option>
+              <option value="HT_GIAOVU">Giáo vụ</option>
+              <option value="HT_THIETBI">Thiết bị, thí nghiệm</option>
+              <option value="HT_QLHS">Quản lý học sinh</option>
+              <option value="HT_YTE">Y tế trường học</option>
+              <option value="HT_THUVIEN">Thư viện viên</option>
+              <option value="HT_QUANTRI">Quản trị công sở</option>
+              <option value="HT_CNTT">Ứng dụng CNTT và chuyển đổi số</option>
+              <option value="HT_HANHCHINH">Hành chính – Tổng hợp</option>
+              <option value="HT_KETOANTRUONG">Kế toán trưởng (phụ trách kế toán)</option>
+              <option value="HT_KETOAN">Kế toán</option>
+              <option value="HT_THUQUY">Thủ quỹ</option>
+              <option value="HT_VANTHU">Văn thư</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inp-rank-code">Mã vị trí / Bậc chức danh</label>
+          <input type="text" id="inp-rank-code" oninput="onFieldChange()" placeholder="VD: V.07.05.15 / Bậc 3">
+        </div>
+        <div class="field">
+          <label for="inp-subject">Môn giảng dạy / Lĩnh vực công tác</label>
+          <input type="text" id="inp-subject" oninput="onFieldChange()" placeholder="VD: Môn Toán (17 tiết/tuần)">
+        </div>
+
+        <div class="field">
+          <label for="inp-period">Kỳ theo dõi</label>
+          <select id="inp-period" onchange="onPeriodChange()">
+            <option value="Đánh giá tháng 12 năm 2026 (Năm học 2026 - 2027)">Tháng 12 năm 2026</option>
+            <option value="Tháng 9, tháng 10 và tháng 11 năm 2026 (đánh giá gộp 03 tháng đầu năm học)">Gộp tháng 9, 10, 11/2026 (Quý I)</option>
+            <option value="Đánh giá tháng 01 năm 2027 (Năm học 2026 - 2027)">Tháng 01 năm 2027</option>
+            <option value="Đánh giá tháng 02 năm 2027 (Năm học 2026 - 2027)">Tháng 02 năm 2027</option>
+            <option value="Đánh giá tháng 03 năm 2027 (Năm học 2026 - 2027)">Tháng 03 năm 2027</option>
+            <option value="Đánh giá tháng 04 năm 2027 (Năm học 2026 - 2027)">Tháng 04 năm 2027</option>
+            <option value="Đánh giá tháng 05 năm 2027 (Năm học 2026 - 2027)">Tháng 05 năm 2027</option>
+            <option value="__custom__">Nhập kỳ theo dõi khác…</option>
+          </select>
+        </div>
+        <div class="field hidden" id="wrap-period-custom">
+          <label for="inp-period-custom">Kỳ theo dõi tùy chỉnh</label>
+          <input type="text" id="inp-period-custom" oninput="onFieldChange()" placeholder="Nhập kỳ theo dõi">
+        </div>
+
+        <div class="field">
+          <label for="inp-qd-number">Số Quyết định</label>
+          <input type="text" id="inp-qd-number" oninput="onFieldChange()" placeholder="VD: 225/QĐ-NQB">
+        </div>
+        <div class="field">
+          <label for="inp-assign-date">Ngày giao nhiệm vụ</label>
+          <input type="text" id="inp-assign-date" oninput="onFieldChange()" placeholder="VD: 30/11/2026">
+        </div>
+
+        <div class="field">
+          <label for="inp-assigner">Người giao nhiệm vụ (Tổ trưởng / BGH)</label>
+          <input type="text" id="inp-assigner" oninput="onFieldChange()" placeholder="VD: Phạm Thành Trung">
+        </div>
+        <div class="field">
+          <label for="inp-principal">Hiệu trưởng ký duyệt</label>
+          <input type="text" id="inp-principal" oninput="onFieldChange()" placeholder="Phạm Thị Giang">
+        </div>
+        <div class="field form-full">
+          <label for="inp-basis">Căn cứ phân công</label>
+          <input type="text" id="inp-basis" oninput="onFieldChange()" placeholder="QĐ số 101/QĐ-NQB; QĐ 219/QĐ-THPTNQB; QĐ 220/QĐ-NQB; QĐ 186/QĐ-THPTNQB">
+        </div>
+      </div>
+
+      <!-- Conditional GVCN Fields -->
+      <div id="gvcn-conditional-box" class="gvcn-box hidden">
+        <p class="mono-kicker" style="color: var(--on-primary-container); margin-bottom: var(--space-sm);">THÔNG TIN GIÁO VIÊN CHỦ NHIỆM &amp; GIẢNG DẠY LỚP</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="inp-homeroom-class">Lớp chủ nhiệm</label>
+            <input type="text" id="inp-homeroom-class" oninput="onFieldChange()" placeholder="VD: 11A4">
+          </div>
+          <div class="field">
+            <label for="inp-teaching-classes">Các lớp giảng dạy</label>
+            <input type="text" id="inp-teaching-classes" oninput="onFieldChange()" placeholder="VD: 10A1, 10A2, 11A4">
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Step 2: 10 Concurrent Duties (QĐ 186) & Key Academic Tasks -->
+    <article class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">2. Nhiệm vụ kiêm nhiệm (QĐ 186) &amp; Chuyên môn</h2>
+        <span class="step-tag">Bước 2</span>
+      </div>
+      <p class="mono-kicker" style="margin-bottom: var(--space-sm);">10 nhiệm vụ kiêm nhiệm theo QĐ 186/QĐ-THPTNQB</p>
+      <div class="kiemnhiem-grid" id="kiemnhiem-list"></div>
+
+      <p class="mono-kicker" style="margin: var(--space-md) 0 var(--space-sm) 0;">Nhiệm vụ chuyên môn đặc thù (Kế hoạch Tổ &amp; Quy chế 220)</p>
+      <div class="kiemnhiem-grid" id="special-academic-list"></div>
+    </article>
+
+    <!-- Step 3: Thêm nhiệm vụ kiêm nhiệm khác -->
+    <article class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">3. Thêm nhiệm vụ kiêm nhiệm khác</h2>
+        <span class="step-tag">Tùy chỉnh</span>
+      </div>
+      <p class="mono-kicker" style="margin-bottom: var(--space-xs);">Chọn nhanh kiêm nhiệm phổ biến trong tổ</p>
+      <div class="custom-chip-row" id="quick-custom-chips"></div>
+
+      <div class="panel-nested">
+        <p class="mono-kicker" style="margin-bottom: var(--space-sm);">Hoặc tự nhập nhiệm vụ kiêm nhiệm tùy chỉnh</p>
+        <div class="form-grid">
+          <div class="field form-full">
+            <label for="cust-name">Tên nhiệm vụ kiêm nhiệm</label>
+            <input type="text" id="cust-name" placeholder="VD: Thư ký tổ chuyên môn Toán - Tin">
+          </div>
+          <div class="field form-full">
+            <label for="cust-output">Sản phẩm đầu ra</label>
+            <input type="text" id="cust-output" placeholder="VD: Biên bản sinh hoạt tổ, tổng hợp hồ sơ NCBH">
+          </div>
+          <div class="field form-full">
+            <label for="cust-criteria">Chỉ tiêu đánh giá (SL / CL / TĐ) &amp; Minh chứng</label>
+            <input type="text" id="cust-criteria" placeholder="VD: Đủ 02 buổi/tháng, đúng thể thức, nộp đúng hạn; Sổ biên bản tổ">
+          </div>
+          <div class="field">
+            <label for="cust-axis">Chọn trục công việc</label>
+            <select id="cust-axis">
+              <option value="T1">T1 — Nhiệm vụ chính (25đ)</option>
+              <option value="T2">T2 — Kế hoạch, hồ sơ, ĐG (10đ)</option>
+              <option value="T3">T3 — Hỗ trợ, CLGD (10đ)</option>
+              <option value="T4">T4 — Phát triển CM, nguồn lực (10đ)</option>
+              <option value="T5">T5 — NCKH, Đổi mới, CĐS (8đ)</option>
+              <option value="T6" selected>T6 — Kiểm tra, báo cáo, việc chung (7đ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cust-points">Điểm giao đề xuất</label>
+            <input type="number" id="cust-points" min="0.25" max="15" step="0.25" value="1.5">
+          </div>
+          <div class="field form-full" style="flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <label style="display:flex; align-items:center; gap: var(--space-xs); cursor:pointer;">
+              <input type="checkbox" id="cust-star"> Đánh dấu mục tiêu trọng tâm (*)
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addCustomDutyFromForm()">+ Thêm vào Quyết định &amp; BM02</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="custom-duties-container" style="margin-top: var(--space-sm);"></div>
+    </article>
+
+    <!-- Step 4: Detailed Task & Score Calibration -->
+    <article class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">4. Chi tiết mã công việc &amp; Cân đối 6 trục</h2>
+        <span class="step-tag">70,00 điểm</span>
+      </div>
+      <div class="axis-tabs" id="axis-tabs" role="tablist"></div>
+      <div class="task-list" id="axis-task-list"></div>
+    </article>
+  </section>
+
+  <!-- RIGHT: EXPORT & LIVE A4 DOCUMENT PREVIEW -->
+  <section class="preview-col" aria-label="Xem trước văn bản A4 và xuất tệp">
+    <div class="export-toolbar no-print">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+        <div>
+          <p class="mono-kicker" style="margin:0;">TRẠNG THÁI VĂN BẢN ĐẦU RA</p>
+          <p style="margin:2px 0 0 0; font-weight:600;" id="preview-summary-line">Đang đồng bộ 2 trang A4…</p>
+        </div>
+        <span class="step-tag" id="balance-badge">Tổng: 70,00 / 70,00 điểm</span>
+      </div>
+
+      <div class="export-btn-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportWordDoc()">Tải file Word (.doc)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportExcelCsv()">Xuất Excel (.csv)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportPrintHtml()">Tải bản HTML in A4</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="printDocument()">In / Lưu PDF</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="copyToWord()">Sao chép vào Word</button>
+      </div>
+    </div>
+
+    <div class="preview-desk" id="preview-desk">
+      <div class="page-label-pill no-print">Trang 1 — Khổ A4 đứng (Quyết định giao việc)</div>
+      <div id="doc-page-1" class="a4-page a4-portrait"></div>
+
+      <div class="page-label-pill no-print">Trang 2 — Khổ A4 ngang (Biểu mẫu 02 — Bảng 9 cột)</div>
+      <div id="doc-page-2" class="a4-page a4-landscape"></div>
+    </div>
+  </section>
+</main>
+
+<api-shim></api-shim>
+<script>
+// ============================================================
+// 1. CONSTANTS & REFERENCE DATA (QĐ 219, QĐ 186, Quy chế 220)
+// ============================================================
+const AXIS_MAX = { T1: 25, T2: 10, T3: 10, T4: 10, T5: 8, T6: 7 };
+const AXIS_NAMES = {
+  T1: `T1. Thực hiện nhiệm vụ chính theo vị trí việc làm`,
+  T2: `T2. Lập kế hoạch, quản lý hồ sơ và đánh giá kết quả`,
+  T3: `T3. Tổ chức hoạt động, hỗ trợ và bảo đảm chất lượng`,
+  T4: `T4. Phát triển chuyên môn và bảo đảm nguồn lực`,
+  T5: `T5. Nghiên cứu, đổi mới và chuyển đổi số`,
+  T6: `T6. Kiểm tra, báo cáo và công tác chung`
+};
+
+// Base tasks per role group
+const ROLE_BASE_TASKS = {
+  GV: [
+    { code: `PT3.101`, axis: `T1`, name: `Lập kế hoạch dạy học môn học được phân công; góp ý kế hoạch của tổ`, out: `Kế hoạch môn học, lịch thực hiện`, sl: `Số kế hoạch môn học, lớp được giao hoàn thành / số phải lập`, cl: `Đúng chương trình, yêu cầu cần đạt, bám kế hoạch tổ; không điều chỉnh do lỗi chủ quan`, td: `Trước năm học, đầu học kỳ`, ev: `Kế hoạch được duyệt`, max: 5, star: true },
+    { code: `PT3.102`, axis: `T1`, name: `Chuẩn bị kế hoạch bài dạy, học liệu và phương tiện dạy học`, out: `Kế hoạch bài dạy, học liệu sử dụng`, sl: `Số KHBD, chủ đề chuẩn bị đủ / số tiết, chủ đề phải dạy`, cl: `Phù hợp đối tượng, phát huy năng lực; tỷ lệ bài dạy đạt yêu cầu khi dự giờ`, td: `Trước tiết dạy theo kế hoạch`, ev: `Giáo án, học liệu số`, max: 6, star: true },
+    { code: `PT3.103`, axis: `T1`, name: `Dạy học, quản lý học sinh trong tiết học theo phân công`, out: `Số tiết thực dạy, sản phẩm học tập của HS`, sl: `Số tiết thực dạy được xác nhận / định mức (TT 05/2025/TT-BGDĐT)`, cl: `Đủ khối lượng, an toàn, nền nếp; tỷ lệ HS đạt yêu cầu và tiến bộ`, td: `Theo thời khóa biểu`, ev: `TKB, sổ đầu bài điện tử`, max: 11, star: true },
+    { code: `PT3.104`, axis: `T1`, name: `Thực hiện hoạt động giáo dục, trải nghiệm trong kế hoạch được giao`, out: `Sản phẩm, kết quả hoạt động giáo dục`, sl: `Số hoạt động giáo dục, trải nghiệm thực hiện / số được giao`, cl: `Đúng mục tiêu, an toàn; tỷ lệ HS tham gia hoàn thành sản phẩm`, td: `Theo kế hoạch hoạt động`, ev: `Kế hoạch, biên bản, sản phẩm`, max: 3, star: false },
+    { code: `PT3.201`, axis: `T2`, name: `Xây dựng công cụ kiểm tra, đánh giá cho phần việc được giao`, out: `Ma trận, đặc tả, đề hoặc tiêu chí chấm`, sl: `Số bộ công cụ hoàn thành / số được giao`, cl: `Bám YCCĐ, đúng quy trình, bảo mật; không sai sót đề sau sử dụng`, td: `Trước mỗi đợt kiểm tra`, ev: `Bộ đề, ma trận đã rà soát`, max: 2.5, star: false },
+    { code: `PT3.202`, axis: `T2`, name: `Tổ chức kiểm tra, đánh giá thường xuyên và định kỳ`, out: `Bài kiểm tra, hồ sơ đợt đánh giá`, sl: `Số đợt kiểm tra, đánh giá đã tổ chức / số theo kế hoạch`, cl: `Đúng kế hoạch, hình thức và quy định đánh giá HS trung học`, td: `Theo lịch kiểm tra của trường`, ev: `Lịch, dữ liệu kiểm tra`, max: 2, star: false },
+    { code: `PT3.203`, axis: `T2`, name: `Chấm, nhận xét, trả kết quả và cập nhật hồ sơ đánh giá`, out: `Bài đã chấm, nhận xét, dữ liệu điểm`, sl: `Số bài chấm, nhận xét, cập nhật điểm / số phải thực hiện`, cl: `Chính xác, khách quan; khớp sổ điểm điện tử và học bạ số`, td: `Theo hạn trả bài, khóa sổ điểm`, ev: `Sổ điểm điện tử, học bạ số`, max: 3, star: true },
+    { code: `PT3.204`, axis: `T2`, name: `Phân tích kết quả lớp dạy và điều chỉnh dạy học`, out: `Nhận định, nội dung điều chỉnh`, sl: `Số lớp, đợt được phân tích / số theo kế hoạch`, cl: `Xác định đúng nội dung HS chưa đạt và biện pháp hỗ trợ cụ thể`, td: `Sau mỗi đợt KT định kỳ`, ev: `Bảng kết quả, kế hoạch ĐC`, max: 2.5, star: false },
+    { code: `PT3.301`, axis: `T3`, name: `Phối hợp giáo viên chủ nhiệm, cha mẹ học sinh và lực lượng giáo dục`, out: `Kết quả theo dõi, phối hợp giáo dục HS`, sl: `Số nội dung phối hợp hoàn thành / số theo kế hoạch`, cl: `Cập nhật kịp thời, phối hợp hiệu quả với GVCN và gia đình`, td: `Theo tháng, học kỳ`, ev: `Sổ theo dõi, biên bản`, max: 3.5, star: false },
+    { code: `PT3.302`, axis: `T3`, name: `Phụ đạo học sinh chưa đạt; ôn tập hoặc tham gia bồi dưỡng học sinh`, out: `Kế hoạch, số buổi, kết quả tiến bộ`, sl: `Số buổi phụ đạo, ôn tập, bồi dưỡng thực hiện / số được giao`, cl: `Đúng nhóm HS, theo dõi tiến bộ; đúng quy định dạy thêm, học thêm`, td: `Theo lịch được duyệt`, ev: `Danh sách, bảng theo dõi`, max: 3, star: false },
+    { code: `PT3.303`, axis: `T3`, name: `Tư vấn học tập, hướng nghiệp; phối hợp hỗ trợ học sinh`, out: `Kết quả tư vấn hoặc hỗ trợ`, sl: `Số lượt tư vấn, hỗ trợ / số được giao hoặc phát sinh`, cl: `Phù hợp nhu cầu, bảo mật thông tin; HS có chuyển biến tích cực`, td: `Theo kế hoạch / phát sinh`, ev: `Phiếu tư vấn, xác nhận`, max: 2, star: false },
+    { code: `PT3.304`, axis: `T3`, name: `Điều chỉnh hoạt động học và phối hợp giáo dục hòa nhập`, out: `Học liệu điều chỉnh, kết quả hỗ trợ`, sl: `Số học sinh, nội dung điều chỉnh / số phát sinh hoặc giao`, cl: `Phù hợp nhu cầu HS hòa nhập, theo dõi tiến bộ`, td: `Khi có đối tượng, nhiệm vụ`, ev: `Hồ sơ hỗ trợ hòa nhập`, max: 1.5, star: false },
+    { code: `PT3.401`, axis: `T4`, name: `Tham gia sinh hoạt chuyên môn, dự giờ, nghiên cứu bài học`, out: `Ý kiến góp ý, sản phẩm phần việc`, sl: `Số buổi SHCM, tiết dự giờ / số theo kế hoạch`, cl: `Có góp ý chuyên môn thiết thực, áp dụng vào dạy học`, td: `Theo lịch SHCM của tổ`, ev: `Biên bản, phiếu dự giờ`, max: 4, star: true },
+    { code: `PT3.402`, axis: `T4`, name: `Bồi dưỡng và tự bồi dưỡng chuyên môn, nghiệp vụ`, out: `Minh chứng hoàn thành, sản phẩm vận dụng`, sl: `Số nội dung bồi dưỡng hoàn thành / số theo kế hoạch`, cl: `Đúng kế hoạch; sản phẩm vận dụng được tổ xác nhận`, td: `Theo kế hoạch bồi dưỡng`, ev: `Hồ sơ bồi dưỡng, sản phẩm`, max: 3, star: false },
+    { code: `PT3.403`, axis: `T4`, name: `Tham gia xây dựng học liệu, chuyên đề hoặc tài liệu dùng chung`, out: `Học liệu, nội dung chuyên đề được giao`, sl: `Số tài liệu, học liệu, chuyên đề hoàn thành / số giao`, cl: `Chính xác, bảo đảm bản quyền, được tổ ghi nhận sử dụng`, td: `Theo kế hoạch của tổ`, ev: `Học liệu, biên bản góp ý`, max: 3, star: false },
+    { code: `PT3.501`, axis: `T5`, name: `Tham gia nghiên cứu sư phạm ứng dụng hoặc thử nghiệm giải pháp`, out: `Dữ liệu, báo cáo phần việc`, sl: `Số đề tài, giải pháp tham gia hoàn thành / số được giao`, cl: `Có căn cứ thực nghiệm; sản phẩm được áp dụng hoặc đánh giá`, td: `Theo đề cương năm học`, ev: `Đề cương, số liệu, báo cáo`, max: 3, star: false },
+    { code: `PT3.502`, axis: `T5`, name: `Đề xuất, áp dụng sáng kiến hoặc làm đồ dùng dạy học`, out: `Giải pháp, đồ dùng và kết quả áp dụng`, sl: `Số sáng kiến, đồ dùng hoàn thành / số đăng ký hoặc giao`, cl: `Sử dụng hiệu quả, an toàn, được tổ/trường ghi nhận`, td: `Theo kế hoạch năm học`, ev: `Sản phẩm, biên bản đánh giá`, max: 3, star: false },
+    { code: `PT3.503`, axis: `T5`, name: `Ứng dụng công nghệ số để dạy học, đánh giá hoặc hỗ trợ học sinh`, out: `Công cụ, dữ liệu hoặc kết quả sử dụng`, sl: `Số bài, đợt có ứng dụng công nghệ số / số theo kế hoạch`, cl: `Phù hợp mục tiêu, bảo mật dữ liệu và kiểm tra được hiệu quả`, td: `Theo kế hoạch CĐS`, ev: `Công cụ số, minh chứng`, max: 2, star: true },
+    { code: `PT3.601`, axis: `T6`, name: `Tham gia kỳ thi, khảo sát, tuyển sinh theo phân công`, out: `Hồ sơ, phần việc đã bàn giao`, sl: `Số phần việc coi/chấm/phục vụ thi hoàn thành / số được giao`, cl: `Đúng quy chế, quy trình, bảo mật; không có sai sót`, td: `Theo lịch thi THPT, lớp 10`, ev: `Quyết định, biên bản`, max: 3, star: false },
+    { code: `PT3.602`, axis: `T6`, name: `Tham gia kiểm tra chuyên môn, hội đồng hoặc hội thi`, out: `Phiếu, ý kiến hoặc kết quả phần việc`, sl: `Số nhiệm vụ hoàn thành / số được cử`, cl: `Đúng thẩm quyền, điều kiện tham gia và thời hạn`, td: `Theo văn bản cử`, ev: `Văn bản, biên bản`, max: 2, star: false },
+    { code: `PT3.603`, axis: `T6`, name: `Thực hiện báo cáo, hoạt động chung hoặc nhiệm vụ phát sinh khác`, out: `Báo cáo, sản phẩm được giao`, sl: `Số báo cáo, nhiệm vụ hoàn thành / số được giao`, cl: `Đầy đủ, trung thực, đúng yêu cầu, phạm vi`, td: `Theo thời hạn giao việc`, ev: `Phân công, báo cáo xác nhận`, max: 2, star: true }
+  ],
+  PHT: [
+    { code: `QL1.01`, axis: `T1`, name: `Tham mưu kế hoạch phát triển và chỉ tiêu lĩnh vực phụ trách`, out: `Dự thảo, đề xuất chỉ tiêu và báo cáo tiến độ`, sl: `Số kế hoạch, nội dung tham mưu hoàn thành / số giao`, cl: `Khả thi, đúng thẩm quyền, bám mục tiêu năm học`, td: `Trước năm học; quý, kỳ`, ev: `Kế hoạch, nghị quyết, báo cáo`, max: 8.5, star: true },
+    { code: `QL1.03`, axis: `T1`, name: `Rà soát, đề xuất bố trí nhân sự theo vị trí việc làm được duyệt`, out: `Phương án đề xuất bố trí, phân công`, sl: `Số đợt phân công, điều chỉnh hoàn thành / số đến hạn`, cl: `Rõ người, rõ việc, rõ sản phẩm; đúng chế độ làm việc`, td: `Đầu năm, đầu kỳ, khi thay đổi`, ev: `Danh mục VTVL, QĐ phân công`, max: 8.5, star: true },
+    { code: `QL1.04`, axis: `T1`, name: `Lập và điều hành kế hoạch lĩnh vực/đơn vị phụ trách`, out: `Kế hoạch lĩnh vực và báo cáo thực hiện`, sl: `Số nội dung kế hoạch lĩnh vực triển khai / số kế hoạch`, cl: `Bám mục tiêu chung, kiểm soát tiến độ, khắc phục lệch`, td: `Theo tháng, quý, học kỳ`, ev: `Kế hoạch, dữ liệu theo dõi`, max: 8, star: true },
+    { code: `QL2.01`, axis: `T2`, name: `Điều hành kế hoạch giáo dục theo phân công; thực hiện nhiệm vụ dạy học`, out: `Kết quả lĩnh vực phụ trách; minh chứng dạy học`, sl: `Số lớp, hoạt động đủ thời lượng; số tiết trực tiếp giảng dạy`, cl: `Đúng chương trình, phân công và TT 05/2025/TT-BGDĐT`, td: `Theo tuần, quý, học kỳ`, ev: `TKB, sổ đầu bài điện tử`, max: 3.5, star: true },
+    { code: `QL2.04`, axis: `T2`, name: `Tổ chức kiểm tra, đánh giá, thi hoặc tuyển sinh theo phân công`, out: `Hồ sơ, dữ liệu và kết quả phần việc phụ trách`, sl: `Số đợt kiểm tra, thi, tuyển sinh hoàn thành / số đến hạn`, cl: `Đúng quy chế, khách quan, bảo mật, chính xác`, td: `Theo lịch thi, kiểm tra`, ev: `Quyết định, biên bản, dữ liệu`, max: 3.5, star: false },
+    { code: `QL2.05`, axis: `T2`, name: `Bảo đảm chất lượng, tự đánh giá/kiểm định và cải tiến`, out: `Báo cáo tự đánh giá, kế hoạch cải tiến`, sl: `Số tiêu chí, nội dung tự đánh giá hoàn thành / số phân công`, cl: `Dữ liệu tin cậy, cải tiến có kết quả khắc phục`, td: `Theo chu kỳ kiểm định`, ev: `Báo cáo, minh chứng`, max: 3, star: false },
+    { code: `QL3.02`, axis: `T3`, name: `Theo dõi, nhận xét viên chức và tổ chức bồi dưỡng lĩnh vực phụ trách`, out: `Phiếu nhận xét, kết quả bồi dưỡng`, sl: `Số kỳ theo dõi viên chức; số nội dung bồi dưỡng tổ chức`, cl: `Gắn nhiệm vụ-sản phẩm, công bằng, có minh chứng`, td: `Theo kỳ tháng, quý`, ev: `Phiếu nhận xét, kế hoạch`, max: 5, star: true },
+    { code: `QL3.03`, axis: `T3`, name: `Tổ chức sinh hoạt, điều hành, kiểm tra việc thực hiện nhiệm vụ của bộ phận`, out: `Biên bản/phiếu theo dõi; kết quả xử lý tồn đọng`, sl: `Số cuộc họp, lượt kiểm tra thực hiện / số kế hoạch`, cl: `Phát hiện và xử lý kịp thời, không để kéo dài`, td: `Theo lịch sinh hoạt`, ev: `Biên bản, báo cáo`, max: 5, star: false },
+    { code: `QL4.01`, axis: `T4`, name: `Tham mưu và theo dõi công việc tài chính được giao`, out: `Hồ sơ tham mưu, kết quả theo dõi`, sl: `Số hồ sơ tham mưu, dự trù hoàn thành / số đến hạn`, cl: `Đúng thẩm quyền, quy chế chi tiêu nội bộ, khớp chứng từ`, td: `Theo hạn dự toán, thanh toán`, ev: `Hồ sơ trình, đối chiếu`, max: 2.5, star: false },
+    { code: `QL4.02`, axis: `T4`, name: `Theo dõi tài sản, cơ sở vật chất và thiết bị theo phân công`, out: `Kết quả kiểm tra, hồ sơ đề xuất hoặc bàn giao`, sl: `Số hạng mục kiểm tra, đề xuất / số kế hoạch`, cl: `An toàn, hiệu quả, khai thác tốt thiết bị`, td: `Theo kỳ kiểm kê, bảo trì`, ev: `Hồ sơ kiểm kê, nhật ký`, max: 2.5, star: false },
+    { code: `QL4.03`, axis: `T4`, name: `Bảo đảm an toàn trường học, an ninh, PCCC, y tế, phòng ngừa rủi ro`, out: `Kế hoạch/diễn tập/biên bản xử lý`, sl: `Số nội dung kiểm tra, diễn tập / số kế hoạch`, cl: `Nhận diện rủi ro, ứng phó kịp thời, không để xảy ra sự cố`, td: `Thường xuyên, theo đợt`, ev: `Kế hoạch, biên bản`, max: 2.5, star: false },
+    { code: `QL4.04`, axis: `T4`, name: `Quản trị dữ liệu, công khai, bảo mật, trách nhiệm giải trình`, out: `Bộ dữ liệu, báo cáo công khai, phiếu giải trình`, sl: `Số bộ dữ liệu, nội dung công khai hoàn thành / số hạn`, cl: `Đúng, đủ, sạch, sống, bảo mật, truy xuất được`, td: `Theo lịch CSDL ngành`, ev: `CSDL, nhật ký hệ thống`, max: 2.5, star: false },
+    { code: `QL5.01`, axis: `T5`, name: `Xây dựng và triển khai kế hoạch chuyển đổi số, quản trị dữ liệu`, out: `Kế hoạch số hóa, quy trình số, kho dữ liệu`, sl: `Số nội dung CĐS đưa vào sử dụng / số kế hoạch`, cl: `Chuẩn hóa, phân quyền, bảo mật, tăng tỷ lệ hồ sơ số`, td: `Theo mốc kế hoạch CĐS`, ev: `Sản phẩm số, số liệu`, max: 4, star: true },
+    { code: `QL5.02`, axis: `T5`, name: `Triển khai giải pháp số hoặc cải tiến quy trình trong phạm vi phụ trách`, out: `Quy trình, công cụ đã sử dụng; kết quả đối chiếu`, sl: `Số giải pháp, cải tiến được áp dụng / số được giao`, cl: `Có kết quả kiểm chứng, giảm thời gian hoặc sai sót`, td: `Theo mốc thử nghiệm`, ev: `Công cụ, báo cáo đối chiếu`, max: 4, star: false },
+    { code: `QL6.01`, axis: `T6`, name: `Tổ chức kiểm tra nội bộ, theo dõi kết luận và khắc phục`, out: `Kế hoạch, biên bản, kết luận, báo cáo khắc phục`, sl: `Số nội dung kiểm tra hoàn thành / số kế hoạch`, cl: `Đúng trọng tâm, có căn cứ, khắc phục được xác nhận`, td: `Theo kế hoạch KTNB`, ev: `Kế hoạch, biên bản`, max: 2, star: false },
+    { code: `QL6.02`, axis: `T6`, name: `Phối hợp với cơ quan, gia đình và lực lượng giáo dục theo chức năng`, out: `Kế hoạch, biên bản và kết quả phối hợp`, sl: `Số nội dung phối hợp hoàn thành / số được giao`, cl: `Đúng thẩm quyền, có sản phẩm thiết thực`, td: `Theo từng nội dung`, ev: `Văn bản, biên bản`, max: 2, star: false },
+    { code: `QL6.03`, axis: `T6`, name: `Thực hiện chế độ báo cáo, truyền thông, xử lý phản ánh và tình huống phát sinh`, out: `Báo cáo, thông tin chính thức, kết quả xử lý`, sl: `Số báo cáo, phản ánh hoàn thành, xử lý / số đến hạn`, cl: `Đúng hạn, chính xác, thống nhất`, td: `Theo hạn báo cáo`, ev: `Báo cáo, hồ sơ xử lý`, max: 1.5, star: false },
+    { code: `QL6.04`, axis: `T6`, name: `Thực hiện nhiệm vụ đột xuất/cấp trên giao ngoài kế hoạch`, out: `Sản phẩm/kết quả theo giao việc`, sl: `Số phần việc hoàn thành / số được giao`, cl: `Đúng mục tiêu, thẩm quyền, thời hạn`, td: `Theo văn bản giao việc`, ev: `Văn bản giao việc, sản phẩm`, max: 1.5, star: false }
+  ],
+  TT: [
+    { code: `TC1.01`, axis: `T1`, name: `Thực hiện nhiệm vụ chính của vị trí đang đảm nhiệm (dạy học / nghiệp vụ theo phân công)`, out: `Giờ dạy, KHBD, sản phẩm chuyên môn / nghiệp vụ`, sl: `Số tiết thực dạy (hoặc hồ sơ nghiệp vụ) hoàn thành / định mức`, cl: `Đủ khối lượng, đúng chương trình, tiến bộ HS`, td: `Theo TKB và kế hoạch`, ev: `TKB, sổ đầu bài điện tử`, max: 8.5, star: true },
+    { code: `TC1.02`, axis: `T1`, name: `Kiểm tra, đánh giá hoặc đối chiếu kết quả phần việc cá nhân`, out: `Kết quả đánh giá người học, dữ liệu điểm đã đối chiếu`, sl: `Số đợt kiểm tra, đánh giá hoàn thành / số kế hoạch`, cl: `Chính xác, khách quan, khớp sổ điểm điện tử và học bạ số`, td: `Theo lịch kiểm tra`, ev: `Bài chấm, sổ điểm, học bạ`, max: 8.5, star: true },
+    { code: `BP.01`, axis: `T1`, name: `Thực hiện phần việc hỗ trợ, phục vụ (phụ đạo, bồi dưỡng HS, ôn thi TN, hoạt động đơn vị)`, out: `Kết quả hỗ trợ người học hoặc phục vụ đơn vị`, sl: `Số buổi, hoạt động hỗ trợ hoàn thành / số được giao`, cl: `Đúng kế hoạch, HS tiến bộ, tách bạch mã khác`, td: `Theo lịch kế hoạch tổ`, ev: `Phiếu giao việc, sổ theo dõi`, max: 8, star: true },
+    { code: `TC2.01`, axis: `T2`, name: `Xây dựng kế hoạch hoạt động của tổ; tham gia kế hoạch nhà trường`, out: `Kế hoạch tổ và ý kiến tham gia`, sl: `Số kế hoạch, điều chỉnh hoàn thành / số đến hạn`, cl: `Rõ nhiệm vụ, mốc thời gian, người phụ trách`, td: `Trước năm học; tháng, quý`, ev: `Kế hoạch được duyệt, biên bản`, max: 2, star: true },
+    { code: `TC2.02`, axis: `T2`, name: `Đề xuất phân công; điều phối nhiệm vụ theo phương án được duyệt`, out: `Phương án đề xuất và bảng theo dõi thực hiện`, sl: `Số đợt đề xuất, điều chỉnh phân công / số đến hạn`, cl: `Đúng người, đúng nhiệm vụ, đúng thẩm quyền`, td: `Đầu kỳ và khi thay đổi`, ev: `Phương án, bảng phân công`, max: 2, star: false },
+    { code: `TC2.03`, axis: `T2`, name: `Theo dõi tiến độ và đề xuất điều chỉnh kế hoạch`, out: `Kết quả theo dõi, đề xuất điều chỉnh`, sl: `Số kỳ theo dõi, báo cáo tiến độ / số kỳ`, cl: `Có căn cứ, số liệu khớp, báo cáo đúng hạn`, td: `Theo tháng, mốc kế hoạch`, ev: `Dữ liệu tiến độ, báo cáo`, max: 2, star: false },
+    { code: `TC2.04`, axis: `T2`, name: `Đề xuất học liệu hoặc điều kiện phục vụ theo chức năng tổ`, out: `Danh mục học liệu, đề xuất thiết bị`, sl: `Số đề xuất hoàn thành / số đến hạn`, cl: `Đúng nhu cầu, quy định và bản quyền`, td: `Theo kế hoạch mua sắm`, ev: `Danh mục, hồ sơ đề xuất`, max: 2, star: false },
+    { code: `BP.02`, axis: `T2`, name: `Tổ chức điều kiện phục vụ theo kế hoạch của tổ (hội thi, kiểm tra, thực hành)`, out: `Lịch phục vụ, hồ sơ bàn giao`, sl: `Số hoạt động được chuẩn bị điều kiện / số kế hoạch`, cl: `Đúng lịch, đủ điều kiện, an toàn`, td: `Trước mỗi hoạt động`, ev: `Lịch, biên bản bàn giao`, max: 2, star: false },
+    { code: `TC3.01`, axis: `T3`, name: `Thống nhất yêu cầu chuyên môn hoặc nghiệp vụ của tổ`, out: `Nội dung thống nhất và tài liệu hướng dẫn`, sl: `Số nội dung thống nhất / số kế hoạch`, cl: `Đúng quy định, chương trình; thành viên thực hiện đồng bộ`, td: `Trước mỗi học kỳ, đợt KT`, ev: `Biên bản, hướng dẫn`, max: 2, star: false },
+    { code: `TC3.02`, axis: `T3`, name: `Rà soát công cụ đánh giá hoặc biểu mẫu nghiệp vụ`, out: `Ma trận, đặc tả, đề kiểm tra đã đối chiếu`, sl: `Số bộ công cụ rà soát / số kế hoạch`, cl: `Đúng YCCĐ, khách quan, bảo mật`, td: `Trước đợt kiểm tra, khảo sát`, ev: `Hồ sơ rà soát, biểu mẫu`, max: 2, star: true },
+    { code: `TC3.03`, axis: `T3`, name: `Phân tích kết quả công việc và đề xuất cải tiến`, out: `Báo cáo phân tích, đề xuất xử lý`, sl: `Số báo cáo phân tích hoàn thành / số đến hạn`, cl: `Đúng số liệu, rõ nguyên nhân và biện pháp`, td: `Sau mỗi đợt KT định kỳ`, ev: `Báo cáo, dữ liệu nguồn`, max: 2, star: false },
+    { code: `TC3.04`, axis: `T3`, name: `Theo dõi và hỗ trợ thành viên thực hiện quy định nghiệp vụ`, out: `Kết quả theo dõi, hướng dẫn và xử lý`, sl: `Số lượt theo dõi, hỗ trợ thành viên / số kế hoạch`, cl: `Đúng trách nhiệm, có xác nhận khắc phục`, td: `Theo kế hoạch kiểm tra tổ`, ev: `Hồ sơ theo dõi, xác nhận`, max: 2, star: false },
+    { code: `BP.03`, axis: `T3`, name: `Kiểm tra hồ sơ, chất lượng phần việc thuộc tổ`, out: `Phiếu kiểm tra, kết quả khắc phục`, sl: `Số lượt kiểm tra hồ sơ, KHBD / số kế hoạch`, cl: `Có căn cứ, đúng phạm vi, tồn tại được khắc phục`, td: `Theo kế hoạch kiểm tra tổ`, ev: `Phiếu kiểm tra, báo cáo`, max: 2, star: false },
+    { code: `TC4.01`, axis: `T4`, name: `Tổ chức sinh hoạt tổ theo quy định và kế hoạch (NCBH, chuyên đề)`, out: `Nội dung, kết luận sinh hoạt, phần việc tiếp theo`, sl: `Số buổi sinh hoạt tổ / số theo kế hoạch`, cl: `Đúng chế độ sinh hoạt, kết luận được áp dụng`, td: `Theo lịch định kỳ (2 tuần/lần)`, ev: `Lịch, biên bản sinh hoạt`, max: 2.5, star: true },
+    { code: `TC4.02`, axis: `T4`, name: `Tổ chức hoặc tham gia bồi dưỡng, hỗ trợ thành viên`, out: `Tài liệu, nội dung hỗ trợ và sản phẩm vận dụng`, sl: `Số lượt bồi dưỡng, dự giờ, hỗ trợ / số kế hoạch`, cl: `Phù hợp nhu cầu, thành viên tiến bộ sau hỗ trợ`, td: `Theo kế hoạch bồi dưỡng tổ`, ev: `Kế hoạch, phiếu dự giờ`, max: 2.5, star: false },
+    { code: `TC4.03`, axis: `T4`, name: `Tham gia nhận xét, đánh giá thành viên theo phân công`, out: `Ý kiến nhận xét, minh chứng đối chiếu`, sl: `Số lượt nhận xét, đánh giá hoàn thành / số đến hạn`, cl: `Khách quan, có minh chứng, đúng thẩm quyền`, td: `Theo kỳ tháng, quý, năm`, ev: `Phiếu nhận xét, biên bản`, max: 2.5, star: true },
+    { code: `BP.04`, axis: `T4`, name: `Theo dõi việc thực hiện phân công và hỗ trợ thành viên`, out: `Bảng theo dõi, kết quả hỗ trợ`, sl: `Số kỳ theo dõi / số kỳ phải thực hiện`, cl: `Đúng phạm vi, dạy học không gián đoạn khi vắng`, td: `Theo kỳ theo dõi`, ev: `Bảng phân công, xác nhận`, max: 2.5, star: false },
+    { code: `TC5.01`, axis: `T5`, name: `Xây dựng học liệu hoặc biểu mẫu dùng chung của tổ`, out: `Học liệu, ngân hàng câu hỏi, biểu mẫu dùng chung`, sl: `Số học liệu, biểu mẫu hoàn thành / số kế hoạch`, cl: `Chính xác, dễ dùng, bảo đảm bản quyền`, td: `Theo kế hoạch của tổ`, ev: `Học liệu, biểu mẫu`, max: 2, star: false },
+    { code: `TC5.02`, axis: `T5`, name: `Áp dụng biện pháp cải tiến công việc của tổ`, out: `Kết quả áp dụng, nội dung rút kinh nghiệm`, sl: `Số biện pháp cải tiến áp dụng / số được giao`, cl: `Có căn cứ đối chiếu cải thiện trước và sau`, td: `Theo mốc áp dụng`, ev: `Minh chứng, biên bản`, max: 1.5, star: false },
+    { code: `TC5.03`, axis: `T5`, name: `Ứng dụng công nghệ số trong công việc của tổ`, out: `Công cụ, dữ liệu hoặc quy trình số`, sl: `Số nội dung ứng dụng đưa vào sử dụng / số kế hoạch`, cl: `Đúng phân quyền, bảo mật, tăng tỷ lệ hồ sơ số`, td: `Theo kế hoạch CĐS trường`, ev: `Công cụ, nhật ký`, max: 1.5, star: true },
+    { code: `TC5.04`, axis: `T5`, name: `Phối hợp nghiên cứu chuyên môn hoặc cải tiến nghiệp vụ`, out: `Tài liệu, sản phẩm NCKH, sáng kiến`, sl: `Số đề tài, sáng kiến, sản phẩm hoàn thành / số giao`, cl: `Đúng quy định, có kết quả áp dụng thực tiễn`, td: `Theo kế hoạch năm học`, ev: `Đề xuất, hồ sơ áp dụng`, max: 1.5, star: false },
+    { code: `BP.05`, axis: `T5`, name: `Rà soát và hoàn thiện quy trình nghiệp vụ của tổ`, out: `Quy trình hoặc biểu mẫu được sử dụng`, sl: `Số quy trình rà soát, hoàn thiện / số kế hoạch`, cl: `Rõ trách nhiệm và giảm thời gian xử lý`, td: `Theo kế hoạch của tổ`, ev: `Quy trình, kết quả`, max: 1.5, star: false },
+    { code: `TC6.01`, axis: `T6`, name: `Tham mưu về kế hoạch, phân công và xử lý vướng mắc`, out: `Ý kiến, phương án hoặc báo cáo tham mưu`, sl: `Số nội dung tham mưu hoàn thành / số yêu cầu`, cl: `Đúng thẩm quyền, có căn cứ, kịp thời`, td: `Theo yêu cầu Hiệu trưởng`, ev: `Hồ sơ trình, ý kiến`, max: 1.5, star: false },
+    { code: `TC6.02`, axis: `T6`, name: `Thực hiện chế độ báo cáo và quản lý hồ sơ hoạt động tổ`, out: `Báo cáo, danh mục hồ sơ`, sl: `Số báo cáo, hồ sơ hoàn thành / số đến hạn`, cl: `Đầy đủ, chính xác, đúng hạn, tra cứu được`, td: `Theo hạn báo cáo trường`, ev: `Báo cáo, danh mục hồ sơ`, max: 1.5, star: true },
+    { code: `TC6.03`, axis: `T6`, name: `Phối hợp kiểm tra, thi, tuyển sinh hoặc nhiệm vụ chung`, out: `Hồ sơ, kết quả phần việc phối hợp`, sl: `Số phần việc phối hợp hoàn thành / số giao`, cl: `Đúng phân công, quy chế, bảo mật và thời hạn`, td: `Theo lịch kiểm tra, thi`, ev: `Kế hoạch, biên bản`, max: 1.5, star: false },
+    { code: `TC6.04`, axis: `T6`, name: `Thực hiện nhiệm vụ phát sinh được giao`, out: `Sản phẩm, kết quả theo yêu cầu`, sl: `Số nhiệm vụ hoàn thành / số được giao`, cl: `Đúng phạm vi, yêu cầu và thời hạn`, td: `Theo thời hạn giao việc`, ev: `Phiếu giao việc, sản phẩm`, max: 1.5, star: false },
+    { code: `BP.06`, axis: `T6`, name: `Phối hợp với lãnh đạo và bộ phận có liên quan`, out: `Ý kiến, báo cáo hoặc kết quả phối hợp`, sl: `Số nội dung phối hợp hoàn thành / số được giao`, cl: `Đúng đầu mối, có kết quả xác nhận`, td: `Theo kế hoạch phối hợp`, ev: `Văn bản, biên bản`, max: 1, star: false }
+  ],
+  TP: [
+    { code: `TC1.01`, axis: `T1`, name: `Thực hiện nhiệm vụ chính của vị trí đang đảm nhiệm`, out: `Giờ dạy, KHBD / hồ sơ nghiệp vụ`, sl: `Số tiết thực dạy (hoặc hồ sơ) / định mức sau giảm trừ`, cl: `Đủ khối lượng, đúng chương trình, quy định`, td: `Theo TKB và kế hoạch`, ev: `TKB, sổ đầu bài / sổ theo dõi`, max: 8.5, star: true },
+    { code: `TC1.02`, axis: `T1`, name: `Kiểm tra, đánh giá hoặc đối chiếu kết quả phần việc cá nhân`, out: `Kết quả đánh giá, dữ liệu đối chiếu`, sl: `Số đợt kiểm tra, đối chiếu hoàn thành / số kế hoạch`, cl: `Chính xác, khách quan, khớp sổ điểm điện tử`, td: `Theo lịch kiểm tra`, ev: `Bài chấm, sổ điểm điện tử`, max: 8.5, star: true },
+    { code: `BP.01`, axis: `T1`, name: `Thực hiện phần việc hỗ trợ, phục vụ (phụ đạo, bồi dưỡng, hoạt động chung)`, out: `Kết quả hỗ trợ người học hoặc phục vụ đơn vị`, sl: `Số buổi, hoạt động hỗ trợ hoàn thành / số được giao`, cl: `Đúng kế hoạch, hiệu quả`, td: `Theo lịch kế hoạch`, ev: `Phiếu giao việc, xác nhận`, max: 8, star: false },
+    { code: `TC2.02`, axis: `T2`, name: `Tham gia đề xuất phân công và theo dõi phần việc được giao`, out: `Phương án đề xuất và bảng theo dõi`, sl: `Số nội dung đề xuất, theo dõi / số được giao`, cl: `Đúng người, đúng nhiệm vụ, không chậm tiến độ`, td: `Theo phân công tổ trưởng`, ev: `Phân công, bảng theo dõi`, max: 3.5, star: true },
+    { code: `TC2.03`, axis: `T2`, name: `Theo dõi tiến độ và đề xuất điều chỉnh kế hoạch`, out: `Kết quả theo dõi, đề xuất điều chỉnh`, sl: `Số kỳ theo dõi, báo cáo / số kỳ`, cl: `Có căn cứ, báo cáo đúng hạn`, td: `Theo tháng và mốc`, ev: `Kế hoạch, dữ liệu tiến độ`, max: 3.5, star: false },
+    { code: `BP.02`, axis: `T2`, name: `Phối hợp chuẩn bị điều kiện phục vụ theo phân công`, out: `Lịch phục vụ, hồ sơ bàn giao`, sl: `Số hoạt động được chuẩn bị / số được giao`, cl: `Đúng lịch, đủ điều kiện, an toàn`, td: `Trước mỗi hoạt động`, ev: `Lịch, biên bản`, max: 3, star: false },
+    { code: `TC3.01`, axis: `T3`, name: `Thống nhất yêu cầu chuyên môn hoặc nghiệp vụ của tổ`, out: `Nội dung thống nhất và tài liệu hướng dẫn`, sl: `Số nội dung được giao chuẩn bị / số giao`, cl: `Đúng quy định, thành viên thực hiện thống nhất`, td: `Trước mỗi học kỳ, đợt KT`, ev: `Biên bản, tài liệu`, max: 2.5, star: false },
+    { code: `TC3.02`, axis: `T3`, name: `Rà soát công cụ đánh giá hoặc biểu mẫu nghiệp vụ`, out: `Ma trận, đề kiểm tra hoặc biểu mẫu đã đối chiếu`, sl: `Số bộ công cụ rà soát / số được giao`, cl: `Đúng YCCĐ, khách quan, bảo mật`, td: `Trước mỗi đợt kiểm tra`, ev: `Hồ sơ rà soát`, max: 2.5, star: true },
+    { code: `TC3.04`, axis: `T3`, name: `Theo dõi và hỗ trợ thành viên thực hiện quy định nghiệp vụ`, out: `Kết quả theo dõi, hướng dẫn`, sl: `Số lượt theo dõi, hỗ trợ / số được giao`, cl: `Đúng trách nhiệm, có xác nhận`, td: `Theo kế hoạch kiểm tra tổ`, ev: `Hồ sơ theo dõi`, max: 2.5, star: false },
+    { code: `BP.03`, axis: `T3`, name: `Kiểm tra hồ sơ, chất lượng phần việc thuộc tổ`, out: `Phiếu kiểm tra, kết quả khắc phục`, sl: `Số lượt kiểm tra / số được giao`, cl: `Có căn cứ, tồn tại được khắc phục đúng hạn`, td: `Theo kế hoạch kiểm tra tổ`, ev: `Phiếu kiểm tra`, max: 2.5, star: false },
+    { code: `TC4.01`, axis: `T4`, name: `Chuẩn bị, điều hành nội dung sinh hoạt khi được giao`, out: `Nội dung, kết luận sinh hoạt`, sl: `Số buổi chuẩn bị, điều hành / số được giao`, cl: `Đúng chế độ sinh hoạt, có kết quả áp dụng`, td: `Theo lịch sinh hoạt tổ`, ev: `Biên bản sinh hoạt`, max: 3.5, star: true },
+    { code: `TC4.02`, axis: `T4`, name: `Tổ chức hoặc tham gia bồi dưỡng, hỗ trợ thành viên`, out: `Tài liệu hỗ trợ và sản phẩm vận dụng`, sl: `Số lượt hỗ trợ, dự giờ / số được giao`, cl: `Phù hợp nhu cầu, thành viên tiến bộ`, td: `Theo kế hoạch bồi dưỡng`, ev: `Phiếu dự giờ, tài liệu`, max: 3.5, star: false },
+    { code: `BP.04`, axis: `T4`, name: `Theo dõi phần việc và hỗ trợ thành viên theo phân công`, out: `Bảng theo dõi, kết quả hỗ trợ`, sl: `Số kỳ theo dõi / số kỳ phải thực hiện`, cl: `Đúng phạm vi, hoạt động tổ không gián đoạn`, td: `Theo kỳ theo dõi`, ev: `Bảng phân công, xác nhận`, max: 3, star: false },
+    { code: `TC5.01`, axis: `T5`, name: `Xây dựng học liệu hoặc biểu mẫu dùng chung của tổ`, out: `Học liệu, biểu mẫu đã sử dụng`, sl: `Số học liệu, biểu mẫu hoàn thành / số giao`, cl: `Chính xác, bảo đảm bản quyền, được sử dụng`, td: `Theo kế hoạch của tổ`, ev: `Học liệu, xác nhận`, max: 2, star: false },
+    { code: `TC5.02`, axis: `T5`, name: `Áp dụng biện pháp cải tiến công việc của tổ`, out: `Kết quả áp dụng, rút kinh nghiệm`, sl: `Số biện pháp áp dụng / số được giao`, cl: `Có căn cứ đối chiếu cải thiện trước và sau`, td: `Theo mốc được giao`, ev: `Minh chứng, biên bản`, max: 2, star: false },
+    { code: `TC5.03`, axis: `T5`, name: `Ứng dụng công nghệ số trong công việc của tổ`, out: `Công cụ, dữ liệu hoặc quy trình số`, sl: `Số nội dung ứng dụng / số được giao`, cl: `Đúng phân quyền, bảo mật, hiệu quả`, td: `Theo kế hoạch CĐS`, ev: `Công cụ, nhật ký`, max: 2, star: true },
+    { code: `BP.05`, axis: `T5`, name: `Rà soát và hoàn thiện quy trình nghiệp vụ của tổ`, out: `Quy trình hoặc biểu mẫu sử dụng`, sl: `Số quy trình rà soát / số được giao`, cl: `Rõ trách nhiệm và tiến độ xử lý`, td: `Theo kế hoạch tổ`, ev: `Quy trình, kết quả`, max: 2, star: false },
+    { code: `TC6.02`, axis: `T6`, name: `Thực hiện chế độ báo cáo và quản lý hồ sơ hoạt động tổ`, out: `Báo cáo, danh mục hồ sơ`, sl: `Số báo cáo, hồ sơ hoàn thành / số giao`, cl: `Đầy đủ, đúng hạn, tra cứu được`, td: `Theo hạn báo cáo`, ev: `Báo cáo, danh mục`, max: 2, star: true },
+    { code: `TC6.03`, axis: `T6`, name: `Phối hợp kiểm tra, thi, tuyển sinh hoặc nhiệm vụ chung`, out: `Hồ sơ, kết quả phần việc phối hợp`, sl: `Số phần việc hoàn thành / số được giao`, cl: `Đúng phân công, quy trình, bảo mật`, td: `Theo lịch thi, kiểm tra`, ev: `Kế hoạch, biên bản`, max: 2, star: false },
+    { code: `TC6.04`, axis: `T6`, name: `Thực hiện nhiệm vụ phát sinh được giao`, out: `Sản phẩm, kết quả theo yêu cầu`, sl: `Số nhiệm vụ hoàn thành / số được giao`, cl: `Đúng phạm vi và thời hạn`, td: `Theo thời hạn giao việc`, ev: `Phiếu giao việc, sản phẩm`, max: 1.5, star: false },
+    { code: `BP.06`, axis: `T6`, name: `Phối hợp với lãnh đạo và bộ phận có liên quan`, out: `Ý kiến, báo cáo phối hợp`, sl: `Số nội dung phối hợp / số được giao`, cl: `Đúng đầu mối, có xác nhận`, td: `Theo kế hoạch phối hợp`, ev: `Văn bản, biên bản`, max: 1.5, star: false }
+  ],
+  QLCL: [
+    { code: `CL3.101`, axis: `T1`, name: `Tham gia xây dựng và theo dõi kế hoạch khảo thí, bảo đảm chất lượng`, out: `Dự thảo kế hoạch, bảng theo dõi`, sl: `Số kế hoạch, kỳ theo dõi hoàn thành / số giao`, cl: `Đủ mục tiêu, nội dung, tiến độ, đầu mối`, td: `Trước năm học, đầu kỳ`, ev: `Kế hoạch, báo cáo`, max: 9, star: true },
+    { code: `CL3.102`, axis: `T1`, name: `Tham gia quản lý ngân hàng đề và phối hợp tổ chức kiểm tra, thi`, out: `Danh mục đề, hồ sơ bàn giao đợt thi`, sl: `Số đợt KT, thi, cập nhật ngân hàng đề / số giao`, cl: `Đúng quy trình, bảo mật, không lộ lọt`, td: `Trước và trong đợt thi`, ev: `Hồ sơ, biên bản`, max: 8, star: true },
+    { code: `CL3.103`, axis: `T1`, name: `Thu thập, rà soát và sắp xếp dữ liệu, minh chứng`, out: `Danh mục minh chứng, bộ dữ liệu đối chiếu`, sl: `Số bộ minh chứng, dữ liệu hoàn thành / số kế hoạch`, cl: `Đúng nguồn, đầy đủ, truy xuất phục vụ tự ĐG`, td: `Theo mốc thu thập`, ev: `Danh mục, dữ liệu nguồn`, max: 8, star: true },
+    { code: `CL3.201`, axis: `T2`, name: `Đối chiếu kết quả chấm, tổng hợp và phân tích dữ liệu điểm kiểm tra, thi`, out: `Bảng đối chiếu, báo cáo phân tích`, sl: `Số đợt đối chiếu, tổng hợp / số kế hoạch`, cl: `Chính xác, nêu sai lệch cần xử lý`, td: `Sau mỗi đợt KT, thi`, ev: `Dữ liệu, phiếu đối chiếu`, max: 6, star: true },
+    { code: `CL3.202`, axis: `T2`, name: `Phân tích dữ liệu khảo sát hoặc kết quả giáo dục, đề xuất cải tiến`, out: `Bảng phân tích, đề xuất biện pháp`, sl: `Số báo cáo phân tích, đề xuất / số giao`, cl: `Có căn cứ, chỉ rõ vấn đề cải tiến chất lượng`, td: `Sau khảo sát, sơ/tổng kết`, ev: `Phiếu khảo sát, báo cáo`, max: 4, star: false },
+    { code: `CL3.301`, axis: `T3`, name: `Tham gia tự đánh giá và chuẩn bị hồ sơ kiểm định chất lượng`, out: `Nội dung tự đánh giá, hồ sơ phân công`, sl: `Số tiêu chí, hồ sơ hoàn thành / số phân công`, cl: `Đúng tiêu chuẩn, minh chứng phù hợp kiểm định`, td: `Theo kế hoạch tự đánh giá`, ev: `Hồ sơ, biên bản`, max: 6, star: true },
+    { code: `CL3.302`, axis: `T3`, name: `Phối hợp rà soát việc thực hiện quy trình bảo đảm chất lượng`, out: `Kết quả rà soát, nội dung khắc phục`, sl: `Số lượt rà soát hoàn thành / số kế hoạch`, cl: `Đúng phạm vi, phát hiện và kiến nghị kịp thời`, td: `Theo kế hoạch kiểm tra`, ev: `Biên bản, phiếu rà soát`, max: 4, star: false },
+    { code: `CL3.401`, axis: `T4`, name: `Theo dõi tiến độ thực hiện biện pháp cải tiến sau tự đánh giá`, out: `Bảng tiến độ, minh chứng khắc phục`, sl: `Số kỳ theo dõi, cập nhật tiến độ / số kỳ`, cl: `Rõ đầu mối, mốc thời gian, kiểm soát chặt`, td: `Hằng quý, học kỳ`, ev: `Kế hoạch cải tiến`, max: 5, star: false },
+    { code: `CL3.402`, axis: `T4`, name: `Phối hợp hướng dẫn bộ phận chuẩn hóa và cập nhật minh chứng`, out: `Hướng dẫn, kết quả hỗ trợ`, sl: `Số lượt hướng dẫn các tổ, bộ phận / số kế hoạch`, cl: `Thống nhất cách ghi, đối chiếu được`, td: `Theo kế hoạch tự đánh giá`, ev: `Tài liệu, xác nhận`, max: 5, star: false },
+    { code: `CL3.501`, axis: `T5`, name: `Cải tiến biểu mẫu hoặc quy trình theo dõi chất lượng`, out: `Biểu mẫu, quy trình và kết quả sử dụng`, sl: `Số biểu mẫu, quy trình cải tiến / số giao`, cl: `Dễ dùng, giảm sai lệch, áp dụng thống nhất`, td: `Theo kế hoạch năm học`, ev: `Biểu mẫu, minh chứng`, max: 4, star: false },
+    { code: `CL3.502`, axis: `T5`, name: `Ứng dụng công cụ số để quản lý dữ liệu khảo thí, chất lượng`, out: `Công cụ, dữ liệu và hướng dẫn khai thác`, sl: `Số công cụ, kho dữ liệu sử dụng / số giao`, cl: `Có kiểm thử, phân quyền, bảo mật, tăng tốc tra cứu`, td: `Theo kế hoạch CĐS`, ev: `Công cụ, nhật ký`, max: 4, star: true },
+    { code: `CL3.601`, axis: `T6`, name: `Lập báo cáo khảo thí, kiểm định và bảo đảm chất lượng theo giao việc`, out: `Báo cáo, dữ liệu kèm theo`, sl: `Số báo cáo hoàn thành / số đến hạn`, cl: `Số liệu cập nhật, đúng mẫu và thời hạn`, td: `Theo hạn báo cáo Sở/trường`, ev: `Báo cáo, xác nhận`, max: 4, star: true },
+    { code: `CL3.602`, axis: `T6`, name: `Tham mưu, phối hợp xử lý phát sinh hoặc thực hiện việc chung`, out: `Đề xuất, hồ sơ hoặc kết quả phần việc`, sl: `Số nhiệm vụ hoàn thành / số được giao`, cl: `Đúng trách nhiệm, thời hạn, có xác nhận`, td: `Theo thời hạn giao việc`, ev: `Văn bản giao việc, hồ sơ`, max: 3, star: false }
+  ]
+};
+
+// Support Staff (Phụ lục 4 QĐ 219) specialized T1 tasks + shared T2-T6 framework
+const SUPPORT_ROLE_META = {
+  HT_KHUYETTAT: { label: `Hỗ trợ giáo dục người khuyết tật`, codePrefix: `KN1`, t1a: `Trực tiếp hỗ trợ học tập, hòa nhập cho học sinh khuyết tật theo kế hoạch`, t1b: `Phối hợp xây dựng, theo dõi kế hoạch giáo dục cá nhân (IEP)`, t1c: `Quản lý đồ dùng, học liệu chuyên biệt và hỗ trợ sinh hoạt lớp hòa nhập` },
+  HT_GIAOVU: { label: `Giáo vụ`, codePrefix: `GVU`, t1a: `Lập, điều chỉnh thời khóa biểu, lịch dạy bù, lịch kiểm tra toàn trường`, t1b: `Quản lý hồ sơ học sinh, chuyển trường, xét tốt nghiệp, tuyển sinh lớp 10`, t1c: `Thống kê, đối chiếu dữ liệu điểm, chuyên cần và học bạ số` },
+  HT_THIETBI: { label: `Thiết bị, thí nghiệm`, codePrefix: `TBTN`, t1a: `Chuẩn bị, cấp phát, thu hồi thiết bị, hóa chất phục vụ giờ dạy thực hành`, t1b: `Bảo quản, kiểm kê, bảo trì phòng thí nghiệm và đề xuất mua sắm`, t1c: `Theo dõi nhật ký sử dụng thiết bị dạy học và bảo đảm an toàn phòng bộ môn` },
+  HT_QLHS: { label: `Quản lý học sinh`, codePrefix: `QLHS`, t1a: `Theo dõi nền nếp, chuyên cần, nội trú/bán trú và an toàn học sinh`, t1b: `Phối hợp GVCN, cha mẹ HS xử lý vi phạm và hỗ trợ học sinh cá biệt`, t1c: `Tổng hợp dữ liệu rèn luyện, kỷ luật, khen thưởng học sinh hằng tuần/tháng` },
+  HT_YTE: { label: `Y tế trường học`, codePrefix: `YTE`, t1a: `Thực hiện sơ cấp cứu, khám sức khỏe định kỳ và chăm sóc y tế ban đầu`, t1b: `Phòng chống dịch bệnh học đường, vệ sinh an toàn thực phẩm, nước uống`, t1c: `Quản lý tủ thuốc, hồ sơ sức khỏe học sinh và bảo hiểm y tế` },
+  HT_THUVIEN: { label: `Thư viện viên`, codePrefix: `THUV`, t1a: `Quản lý kho sách, báo, học liệu; phục vụ bạn đọc giáo viên và học sinh`, t1b: `Tổ chức giới thiệu sách, phát triển văn hóa đọc và thư viện số`, t1c: `Kiểm kê, bổ sung, thanh lọc tài liệu và bảo quản cơ sở vật chất thư viện` },
+  HT_QUANTRI: { label: `Quản trị công sở`, codePrefix: `QTCS`, t1a: `Quản lý, bảo trì cơ sở vật chất, điện nước, phòng học, cảnh quan trường học`, t1b: `Điều phối phục vụ hội nghị, lễ kỷ niệm, kỳ thi và đón tiếp đoàn`, t1c: `Theo dõi mua sắm vật tư, sửa chữa nhỏ và phòng chống cháy nổ` },
+  HT_CNTT: { label: `Ứng dụng CNTT và chuyển đổi số`, codePrefix: `CNTT`, t1a: `Quản trị hạ tầng mạng, máy chủ, phần mềm quản lý nhà trường, website`, t1b: `Hỗ trợ kỹ thuật sử dụng học bạ số, sổ điểm điện tử, chữ ký số, LMS`, t1c: `Bảo đảm an toàn thông tin, sao lưu dữ liệu và bảo trì phòng máy` },
+  HT_HANHCHINH: { label: `Hành chính – Tổng hợp`, codePrefix: `HCTH`, t1a: `Tổng hợp lịch công tác tuần/tháng, soạn thảo thông báo, báo cáo chung`, t1b: `Phục vụ công tác hành chính, lễ tân, hội họp của Ban Giám hiệu`, t1c: `Phối hợp theo dõi đôn đốc tiến độ thực hiện kết luận giao ban` },
+  HT_KETOANTRUONG: { label: `Kế toán trưởng (phụ trách kế toán)`, codePrefix: `KTT`, t1a: `Tổ chức công tác kế toán, lập dự toán, quyết toán ngân sách và các quỹ`, t1b: `Kiểm soát chứng từ thu, chi đúng Quy chế chi tiêu nội bộ và luật định`, t1c: `Tham mưu Hiệu trưởng về tài chính, tài sản công và chi thu nhập tăng thêm` },
+  HT_KETOAN: { label: `Kế toán`, codePrefix: `KT`, t1a: `Thực hiện hạch toán thu, chi ngân sách, học phí, chế độ lương, phụ cấp`, t1b: `Lập chứng từ thanh toán, đối chiếu kho bạc, thuế, bảo hiểm xã hội`, t1c: `Lưu trữ sổ sách, chứng từ kế toán và phục vụ kiểm tra tài chính` },
+  HT_THUQUY: { label: `Thủ quỹ`, codePrefix: `TQ`, t1a: `Thực hiện thu, chi tiền mặt, quản lý quỹ tiền mặt an toàn, chính xác`, t1b: `Ghi chép sổ quỹ hằng ngày, đối chiếu tồn quỹ với kế toán định kỳ`, t1c: `Phối hợp thu nộp các khoản theo quy định và niêm phong, bảo quản chứng từ` },
+  HT_VANTHU: { label: `Văn thư`, codePrefix: `VT`, t1a: `Tiếp nhận, đăng ký, chuyển giao văn bản đến và phát hành văn bản đi`, t1b: `Quản lý, sử dụng con dấu, chữ ký số cơ quan đúng quy định NĐ 30/2020`, t1c: `Lập hồ sơ lưu trữ cơ quan, cấp phát giấy chứng nhận, văn bằng bản sao` }
+};
+
+function buildSupportTasks(roleKey) {
+  const m = SUPPORT_ROLE_META[roleKey] || SUPPORT_ROLE_META.HT_HANHCHINH;
+  const p = m.codePrefix;
+  return [
+    { code: `${p}.101`, axis: `T1`, name: m.t1a, out: `Hồ sơ, sản phẩm nghiệp vụ ${m.label}`, sl: `Số hồ sơ, đầu việc hoàn thành / số được giao`, cl: `Đủ khối lượng, đúng quy định chuyên ngành, chính xác, bảo mật`, td: `Thường xuyên theo nghiệp vụ`, ev: `Sổ theo dõi, hồ sơ`, max: 9, star: true },
+    { code: `${p}.102`, axis: `T1`, name: m.t1b, out: `Báo cáo, chứng từ, hồ sơ đối chiếu`, sl: `Số đợt, hồ sơ xử lý hoàn thành / số đến hạn`, cl: `Không có sản phẩm phải làm lại do lỗi chủ quan`, td: `Theo lịch công tác trường`, ev: `Biên bản, dữ liệu đối chiếu`, max: 8.5, star: true },
+    { code: `${p}.103`, axis: `T1`, name: m.t1c, out: `Sổ quản lý, kết quả bảo quản, thống kê`, sl: `Số kỳ kiểm tra, thống kê / số theo kế hoạch`, cl: `An toàn, chính xác, truy xuất kịp thời`, td: `Định kỳ tuần, tháng`, ev: `Nhật ký, sổ quản lý`, max: 7.5, star: false },
+    { code: `${p}.201`, axis: `T2`, name: `Xây dựng kế hoạch công tác cá nhân và quản lý hồ sơ vị trí ${m.label}`, out: `Kế hoạch tháng/kỳ và danh mục hồ sơ`, sl: `Số kế hoạch, hồ sơ hoàn thành / số đến hạn`, cl: `Rõ đầu việc, mốc thời hạn, sắp xếp khoa học`, td: `Đầu tháng, đầu kỳ`, ev: `Kế hoạch, mục lục hồ sơ`, max: 5, star: true },
+    { code: `${p}.202`, axis: `T2`, name: `Kiểm tra, rà soát số liệu và tổng hợp kết quả phần việc`, out: `Bảng tổng hợp, đối chiếu định kỳ`, sl: `Số kỳ đối chiếu hoàn thành / số đến hạn`, cl: `Số liệu khớp giữa sổ sách và phần mềm`, td: `Cuối tháng, quý, học kỳ`, ev: `Phiếu đối chiếu, báo cáo`, max: 5, star: false },
+    { code: `${p}.301`, axis: `T3`, name: `Phối hợp phục vụ các hoạt động giáo dục, kỳ thi, tuyển sinh, hội nghị`, out: `Kết quả phục vụ hoạt động chung`, sl: `Số hoạt động phục vụ hoàn thành / số giao`, cl: `Chu đáo, an toàn, không ảnh hưởng tiến độ chung`, td: `Theo lịch nhà trường`, ev: `Biên bản, xác nhận`, max: 5, star: true },
+    { code: `${p}.302`, axis: `T3`, name: `Hỗ trợ giáo viên, học sinh và khách đến liên hệ công tác`, out: `Kết quả tiếp nhận, hướng dẫn, hỗ trợ`, sl: `Số lượt hỗ trợ đúng quy trình / số phát sinh`, cl: `Thái độ chuẩn mực, minh bạch, giải quyết kịp thời`, td: `Thường xuyên`, ev: `Sổ tiếp nhận, phản hồi`, max: 5, star: false },
+    { code: `${p}.401`, axis: `T4`, name: `Tham gia sinh hoạt Tổ Văn phòng và bồi dưỡng nghiệp vụ`, out: `Biên bản tham gia, sản phẩm vận dụng`, sl: `Số buổi sinh hoạt, tập huấn / số kế hoạch`, cl: `Chấp hành nền nếp, vận dụng quy định mới`, td: `Theo lịch Tổ Văn phòng`, ev: `Biên bản sinh hoạt tổ`, max: 5, star: false },
+    { code: `${p}.402`, axis: `T4`, name: `Bảo quản, sử dụng tiết kiệm cơ sở vật chất, trang thiết bị làm việc`, out: `Hiện trạng thiết bị, đề xuất bảo trì`, sl: `Số kỳ kiểm tra, bảo quản / số đến hạn`, cl: `An toàn, tiết kiệm, không hư hỏng do chủ quan`, td: `Định kỳ tháng, kỳ`, ev: `Sổ tài sản, biên bản`, max: 5, star: false },
+    { code: `${p}.501`, axis: `T5`, name: `Cải tiến quy trình xử lý hồ sơ, biểu mẫu nghiệp vụ`, out: `Quy trình, biểu mẫu cải tiến áp dụng`, sl: `Số sáng kiến, cải tiến áp dụng / số đăng ký`, cl: `Giảm thời gian xử lý và sai sót`, td: `Theo kế hoạch năm học`, ev: `Biểu mẫu, kết quả`, max: 4, star: false },
+    { code: `${p}.502`, axis: `T5`, name: `Ứng dụng công nghệ thông tin, phần mềm và văn bản điện tử`, out: `Hồ sơ điện tử, dữ liệu số hóa`, sl: `Số hồ sơ xử lý trên môi trường số / tổng số`, cl: `Đúng phân quyền, bảo mật dữ liệu`, td: `Theo kế hoạch CĐS`, ev: `Nhật ký phần mềm`, max: 4, star: true },
+    { code: `${p}.601`, axis: `T6`, name: `Thực hiện chế độ báo cáo định kỳ, đột xuất đúng hạn`, out: `Báo cáo chuyên môn gửi lãnh đạo, tổ trưởng`, sl: `Số báo cáo hoàn thành / số đến hạn`, cl: `Chính xác, trung thực, không phải làm lại`, td: `Theo hạn báo cáo`, ev: `Báo cáo, xác nhận`, max: 4, star: true },
+    { code: `${p}.602`, axis: `T6`, name: `Thực hiện các nhiệm vụ đột xuất và công việc chung của nhà trường`, out: `Sản phẩm công việc được giao`, sl: `Số nhiệm vụ đột xuất hoàn thành / số giao`, cl: `Đúng yêu cầu, bảo đảm tiến độ`, td: `Theo văn bản giao việc`, ev: `Phiếu giao việc, sản phẩm`, max: 3, star: false }
+  ];
+}
+
+// 10 Concurrent Duties from QĐ 186/QĐ-THPTNQB
+const KIEM_NHIEM_186 = [
+  {
+    id: `KN_BTD`, label: `Bí thư Đoàn trường`, appendix: `Phụ lục 1 QĐ 186`,
+    tasks: [
+      { code: `BTD.101`, axis: `T1`, name: `Chỉ đạo, điều hành công tác Đoàn và phong trào thanh niên toàn trường`, out: `Kế hoạch công tác Đoàn, chương trình hành động`, sl: `Số chương trình, hoạt động Đoàn triển khai / số kế hoạch`, cl: `Bám chỉ đạo Thành/Huyện đoàn và BGH; thu hút đông đảo ĐVTN`, td: `Theo tháng, học kỳ`, ev: `Nghị quyết, sổ Đoàn`, max: 6, star: true },
+      { code: `BTD.301`, axis: `T3`, name: `Tổ chức các hoạt động giáo dục lý tưởng, nề nếp, ngoại khóa, tình nguyện`, out: `Kế hoạch, kết quả hội thi, phong trào`, sl: `Số phong trào, buổi sinh hoạt chủ điểm / số kế hoạch`, cl: `An toàn, thiết thực, tạo sức lan tỏa trong trường`, td: `Theo chủ điểm tháng`, ev: `Biên bản, hình ảnh, báo cáo`, max: 4, star: true },
+      { code: `BTD.601`, axis: `T6`, name: `Tham mưu Ban Giám hiệu, phối hợp GVCN và Đoàn cấp trên; báo cáo công tác Đoàn`, out: `Báo cáo sơ/tổng kết, hồ sơ thi đua Đoàn`, sl: `Số báo cáo, hồ sơ hoàn thành / số đến hạn`, cl: `Đúng tiến độ, số liệu chính xác`, td: `Định kỳ tháng, kỳ`, ev: `Báo cáo, công văn`, max: 2, star: false }
+    ]
+  },
+  {
+    id: `KN_PBTD`, label: `Phó Bí thư Đoàn trường`, appendix: `Phụ lục 2 QĐ 186`,
+    tasks: [
+      { code: `PBTD.101`, axis: `T1`, name: `Phối hợp điều hành công tác Đoàn, trực tiếp phụ trách mảng được phân công`, out: `Hồ sơ mảng công tác, danh sách đoàn viên`, sl: `Số hoạt động mảng phụ trách / số được giao`, cl: `Đúng tiến độ, phối hợp chặt chẽ với Bí thư Đoàn`, td: `Theo tuần, tháng`, ev: `Sổ theo dõi Đoàn`, max: 5, star: true },
+      { code: `PBTD.301`, axis: `T3`, name: `Tổ chức sinh hoạt chi đoàn, phát triển đoàn viên mới và CLB học sinh`, out: `Danh sách kết nạp Đoàn, biên bản sinh hoạt`, sl: `Số đợt kết nạp, sinh hoạt CLB / số kế hoạch`, cl: `Đúng Điều lệ Đoàn, nâng cao chất lượng đoàn viên`, td: `Theo kế hoạch Đoàn`, ev: `Nghị quyết kết nạp, biên bản`, max: 3, star: false },
+      { code: `PBTD.601`, axis: `T6`, name: `Tổng hợp thi đua chi đoàn và báo cáo theo phân công của Bí thư Đoàn`, out: `Bảng điểm thi đua chi đoàn tuần/tháng`, sl: `Số kỳ tổng hợp, báo cáo / số đến hạn`, cl: `Công bằng, minh bạch, chính xác`, td: `Hằng tuần, tháng`, ev: `Bảng tổng hợp thi đua`, max: 2, star: false }
+    ]
+  },
+  {
+    id: `KN_NTCM`, label: `Nhóm trưởng chuyên môn`, appendix: `Phụ lục 3 QĐ 186`,
+    tasks: [
+      { code: `NTCM.201`, axis: `T2`, name: `Xây dựng phân phối chương trình, kế hoạch dạy học và ôn tập của nhóm bộ môn`, out: `Kế hoạch dạy học nhóm chuyên môn`, sl: `Số kế hoạch, điều chỉnh của nhóm hoàn thành / số giao`, cl: `Thống nhất trong nhóm, bám chuẩn CT GDPT 2018`, td: `Đầu năm, đầu học kỳ`, ev: `Kế hoạch nhóm đã duyệt`, max: 3, star: true },
+      { code: `NTCM.301`, axis: `T3`, name: `Điều phối ra đề, ma trận, đặc tả, chấm chung và phân tích điểm kiểm tra định kỳ`, out: `Ma trận, đề kiểm tra, báo cáo phân tích nhóm`, sl: `Số đợt kiểm tra định kỳ của nhóm / số kế hoạch`, cl: `Đúng YCCĐ, bảo mật đề, không sai sót sau kiểm tra`, td: `Trước/sau đợt KT định kỳ`, ev: `Ma trận, đề, biên bản phản biện`, max: 3.5, star: true },
+      { code: `NTCM.401`, axis: `T4`, name: `Chủ trì sinh hoạt nhóm chuyên môn, dự giờ và bồi dưỡng giáo viên trong nhóm`, out: `Biên bản sinh hoạt nhóm, chuyên đề NCBH`, sl: `Số buổi sinh hoạt nhóm, thao giảng / số kế hoạch`, cl: `Thiết thực, nâng cao chất lượng giờ dạy của nhóm`, td: `Theo lịch SHCM`, ev: `Biên bản nhóm CM`, max: 3, star: false }
+    ]
+  },
+  {
+    id: `KN_TRUYENTHONG`, label: `Trưởng ban Truyền thông`, appendix: `Phụ lục 4 QĐ 186`,
+    tasks: [
+      { code: `TTB.501`, axis: `T5`, name: `Quản trị Website, Fanpage và kênh truyền thông chính thức của nhà trường`, out: `Tin, bài, phóng sự ảnh/video hoạt động trường`, sl: `Số tin, bài đăng tải kiểm duyệt / chỉ tiêu tháng`, cl: `Chính xác, kịp thời, chuẩn mực ngôn ngữ giáo dục`, td: `Trong 24–48h sau sự kiện`, ev: `Link bài viết, nhật ký đăng`, max: 3.5, star: true },
+      { code: `TTB.401`, axis: `T4`, name: `Điều phối cộng tác viên các tổ chuyên môn cung cấp tin, bài chuyên môn`, out: `Kế hoạch truyền thông, bảng tổng hợp tin bài tổ`, sl: `Số đợt đôn đốc, tổng hợp tin bài các tổ / tháng`, cl: `Đủ tin bài nổi bật của các tổ và học sinh`, td: `Hằng tháng`, ev: `Bảng theo dõi tin bài`, max: 2.5, star: false },
+      { code: `TTB.601`, axis: `T6`, name: `Xử lý thông tin truyền thông giáo dục, tuyển sinh và báo cáo Ban Giám hiệu`, out: `Báo cáo truyền thông, tư liệu lưu trữ`, sl: `Số báo cáo, chiến dịch truyền thông hoàn thành / số giao`, cl: `Đúng định hướng ngành, bảo mật thông tin nội bộ`, td: `Theo kỳ, đợt tuyển sinh`, ev: `Báo cáo, kho tư liệu ảnh`, max: 2, star: false }
+    ]
+  },
+  {
+    id: `KN_DOISONG`, label: `Trưởng ban Đời sống`, appendix: `Phụ lục 5 QĐ 186`,
+    tasks: [
+      { code: `BDS.301`, axis: `T3`, name: `Tổ chức thăm hỏi, động viên, chăm lo đời sống vật chất tinh thần cho CBGVNV`, out: `Kế hoạch chăm lo đời sống, danh sách thăm hỏi`, sl: `Số lượt thăm hỏi, hỗ trợ kịp thời / số phát sinh`, cl: `Kịp thời, đúng đối tượng, tạo sự gắn kết nội bộ`, td: `Khi phát sinh, dịp lễ Tết`, ev: `Sổ theo dõi, phiếu chi`, max: 3, star: true },
+      { code: `BDS.401`, axis: `T4`, name: `Quản lý minh bạch nguồn quỹ đời sống và phối hợp tổ chức hoạt động tập thể`, out: `Báo cáo thu chi quỹ đời sống định kỳ`, sl: `Số kỳ công khai tài chính, hoạt động giao lưu / số giao`, cl: `Công khai, minh bạch, có xác nhận của tập thể`, td: `Theo quý, học kỳ`, ev: `Sổ thu chi, biên bản`, max: 3, star: false }
+    ]
+  },
+  {
+    id: `KN_THIDUA`, label: `Trưởng ban Thi đua`, appendix: `Phụ lục 6 QĐ 186`,
+    tasks: [
+      { code: `BTDH.201`, axis: `T2`, name: `Tham mưu xây dựng tiêu chí thi đua, tổng hợp điểm thi đua các lớp và giáo viên`, out: `Bảng tổng hợp thi đua tuần, tháng, học kỳ`, sl: `Số kỳ tổng hợp, công bố kết quả thi đua / số đến hạn`, cl: `Chính xác, công bằng, đối chiếu minh chứng đầy đủ`, td: `Hằng tuần, tháng, kỳ`, ev: `Bảng tổng hợp thi đua`, max: 3.5, star: true },
+      { code: `BTDH.601`, axis: `T6`, name: `Phối hợp Hội đồng Thi đua - Khen thưởng xét danh hiệu cuối kỳ, cuối năm`, out: `Hồ sơ đề nghị khen thưởng tập thể, cá nhân`, sl: `Số đợt xét thi đua hoàn thành / số theo kế hoạch`, cl: `Đúng quy định Luật TĐKT và Quy chế trường`, td: `Sơ kết HK1, tổng kết năm`, ev: `Biên bản Hội đồng TĐKT`, max: 2.5, star: true }
+    ]
+  },
+  {
+    id: `KN_THUKYHD`, label: `Thư ký Hội đồng trường`, appendix: `Phụ lục 7 QĐ 186`,
+    tasks: [
+      { code: `TKHD.201`, axis: `T2`, name: `Chuẩn bị tài liệu, chương trình và ghi biên bản các phiên họp Hội đồng trường`, out: `Biên bản, dự thảo nghị quyết Hội đồng trường`, sl: `Số phiên họp chuẩn bị tài liệu, ghi biên bản / số kỳ họp`, cl: `Đầy đủ, trung thực, đúng thể thức văn bản NĐ 30/2020`, td: `Theo kỳ họp Hội đồng`, ev: `Sổ biên bản, nghị quyết`, max: 3, star: true },
+      { code: `TKHD.601`, axis: `T6`, name: `Theo dõi việc ban hành, lưu trữ hồ sơ và đôn đốc thực hiện nghị quyết Hội đồng`, out: `Hồ sơ lưu trữ, báo cáo theo dõi nghị quyết`, sl: `Số báo cáo theo dõi, hồ sơ lưu trữ / số đến hạn`, cl: `Khoa học, dễ tra cứu, bảo đảm quy chế dân chủ`, td: `Sau mỗi kỳ họp`, ev: `Danh mục hồ sơ HĐT`, max: 2, star: false }
+    ]
+  },
+  {
+    id: `KN_PHONGTIN`, label: `Phụ trách phòng Tin học / phòng học bộ môn`, appendix: `Phụ lục 8 QĐ 186`,
+    tasks: [
+      { code: `PTBM.401`, axis: `T4`, name: `Quản lý, bảo trì máy tính, thiết bị dạy học tại phòng Tin học / phòng bộ môn`, out: `Nhật ký sử dụng phòng, biên bản kiểm kê, bảo trì`, sl: `Số lượt kiểm tra, bảo trì, mở phòng dạy / số kế hoạch`, cl: `Thiết bị vận hành ổn định, an toàn điện và phòng chống cháy`, td: `Hằng tuần, tháng`, ev: `Sổ nhật ký phòng máy/BM`, max: 3.5, star: true },
+      { code: `PTBM.501`, axis: `T5`, name: `Cài đặt phần mềm học tập, hỗ trợ thi trên máy tính và chuyển đổi số tại phòng`, out: `Cấu hình phần mềm, biên bản bàn giao phòng thi`, sl: `Số đợt cài đặt, phục vụ kiểm tra/thi / số được giao`, cl: `Sẵn sàng kỹ thuật, không xảy ra sự cố gián đoạn`, td: `Trước các buổi thực hành, thi`, ev: `Biên bản nghiệm thu kỹ thuật`, max: 2.5, star: false }
+    ]
+  },
+  {
+    id: `KN_GVCN`, label: `Giáo viên chủ nhiệm lớp`, appendix: `Phụ lục 9 QĐ 186`,
+    tasks: [
+      { code: `GVCN.301`, axis: `T3`, name: `Quản lý, giáo dục toàn diện học sinh lớp chủ nhiệm; tổ chức sinh hoạt lớp và phối hợp CMHS`, out: `Sổ chủ nhiệm, kế hoạch chủ nhiệm, biên bản họp CMHS`, sl: `Số buổi sinh hoạt lớp, kỳ họp CMHS, nhận xét tháng / số kế hoạch`, cl: `Nền nếp lớp ổn định, tỷ lệ HS rèn luyện đạt yêu cầu, không sự cố`, td: `Hằng tuần, tháng, học kỳ`, ev: `Sổ chủ nhiệm, sổ liên lạc số`, max: 4.5, star: true },
+      { code: `GVCN.201`, axis: `T2`, name: `Theo dõi chuyên cần, điểm số, học bạ số và tổng hợp đánh giá rèn luyện lớp chủ nhiệm`, out: `Học bạ số, bảng tổng hợp điểm và hạnh kiểm lớp`, sl: `Số kỳ chốt chuyên cần, xét hạnh kiểm, học bạ / số đến hạn`, cl: `Chính xác, khách quan, hoàn thành đúng mốc khóa sổ`, td: `Cuối tháng, giữa kỳ, cuối kỳ`, ev: `Học bạ số, sổ điểm điện tử`, max: 2.5, star: true }
+    ]
+  },
+  {
+    id: `KN_NENEP`, label: `Trưởng ban Nề nếp`, appendix: `Phụ lục 10 QĐ 186`,
+    tasks: [
+      { code: `BNN.301`, axis: `T3`, name: `Tổ chức kiểm tra, theo dõi nề nếp, tác phong, an toàn giao thông và trật tự học đường`, out: `Lịch trực cờ đỏ, biên bản kiểm tra nề nếp hằng ngày`, sl: `Số đợt kiểm tra, giao ban cờ đỏ thực hiện / số kế hoạch`, cl: `Kịp thời chấn chỉnh vi phạm, giữ vững kỷ cương nhà trường`, td: `Hằng ngày, hằng tuần`, ev: `Sổ trực nề nếp, biên bản`, max: 3.5, star: true },
+      { code: `BNN.601`, axis: `T6`, name: `Tổng hợp vi phạm, phối hợp GVCN và Ban Giám hiệu xử lý kịp thời, báo cáo định kỳ`, out: `Báo cáo nề nếp tuần/tháng gửi BGH và GVCN`, sl: `Số báo cáo nề nếp tuần, tháng / số đến hạn`, cl: `Trung thực, chính xác, không bỏ sót sự việc`, td: `Cuối mỗi tuần, tháng`, ev: `Báo cáo nề nếp`, max: 2.5, star: false }
+    ]
+  }
+];
+
+// Special academic tasks from Kế hoạch dạy học Tổ Toán-Tin & Quy chế 220
+const SPECIAL_ACADEMIC_TASKS = [
+  {
+    id: `SP_ONTN`, label: `Ôn thi Tốt nghiệp THPT (Khối 12)`, sub: `Phấn đấu điểm TB ≥ 6,2; xếp thứ ≤ 70 toàn tỉnh`,
+    task: { code: `CM.OTN`, axis: `T1`, name: `Tổ chức ôn thi tốt nghiệp THPT cho học sinh lớp 12 theo kế hoạch trường`, out: `Chuyên đề ôn tập, đề thi thử, kết quả khảo sát`, sl: `Số buổi ôn tập, lượt chấm chữa đề / số được phân công`, cl: `Bám cấu trúc đề thi TN 2025–2027; nâng điểm TB phấn đấu ≥ 6,2`, td: `Theo lịch ôn thi khối 12`, ev: `Giáo án ôn tập, bảng điểm KS`, max: 4, star: true }
+  },
+  {
+    id: `SP_HSG`, label: `Bồi dưỡng đội tuyển Học sinh giỏi`, sub: `Khối 10, 11, 12 theo chỉ tiêu giải cấp tỉnh/trường`,
+    task: { code: `CM.HSG`, axis: `T3`, name: `Bồi dưỡng đội tuyển học sinh giỏi môn học theo kế hoạch đã duyệt`, out: `Chuyên đề bồi dưỡng HSG, kết quả thi chọn HSG`, sl: `Số buổi bồi dưỡng, chuyên đề hoàn thành / số tiết phân bổ`, cl: `Chuyên đề hệ thống, vừa sức; đạt chỉ tiêu giải HSG trường/tỉnh`, td: `Theo lịch bồi dưỡng đội tuyển`, ev: `Kế hoạch cá nhân, sổ bồi dưỡng`, max: 3.5, star: true }
+  },
+  {
+    id: `SP_KHKT`, label: `Hướng dẫn NCKH kỹ thuật / STEM`, sub: `Hướng dẫn HS chọn đề tài, thu thập số liệu, báo cáo`,
+    task: { code: `CM.KHKT`, axis: `T5`, name: `Hướng dẫn học sinh tham gia nghiên cứu KHKT, STEM và các cuộc thi`, out: `Đề cương, số liệu thống kê, sản phẩm dự thi KHKT`, sl: `Số dự án, cuộc thi hướng dẫn hoàn thành / số được giao`, cl: `Gắn thực tiễn, xử lý số liệu khoa học, đúng thể lệ cuộc thi`, td: `Theo tiến độ cuộc thi KHKT`, ev: `Đề cương, báo cáo kết quả`, max: 2.5, star: false }
+  },
+  {
+    id: `SP_PHUDAO`, label: `Phụ đạo học sinh chưa đạt`, sub: `Củng cố kiến thức tối thiểu, giảm tỷ lệ chưa đạt ≤ 1%`,
+    task: { code: `CM.PD`, axis: `T3`, name: `Phụ đạo học sinh chưa đạt yêu cầu cần đạt theo phân công lớp dạy`, out: `Danh sách HS phụ đạo, nội dung củng cố, kết quả tiến bộ`, sl: `Số buổi phụ đạo thực hiện / số tiết nhà trường phân bổ`, cl: `Phù hợp đối tượng yếu kém, giúp HS đạt chuẩn kiến thức`, td: `Theo lịch phụ đạo từng kỳ`, ev: `Kế hoạch phụ đạo, bài kiểm tra`, max: 2.5, star: false }
+  },
+  {
+    id: `SP_NCBH`, label: `Chủ trì Chuyên đề SHCM theo NCBH`, sub: `Xây dựng bài minh họa, dự giờ, phân tích rút kinh nghiệm`,
+    task: { code: `CM.NCBH`, axis: `T4`, name: `Chủ trì xây dựng và dạy minh họa chuyên đề SHCM theo nghiên cứu bài học`, out: `Hồ sơ chuyên đề SHCM theo NCBH, bài dạy minh họa`, sl: `Số chuyên đề NCBH chủ trì thực hiện / số phân công`, cl: `Thực hiện đủ 4 bước NCBH, rút kinh nghiệm vận dụng hiệu quả`, td: `Theo lịch tháng của tổ`, ev: `Hồ sơ SHCM, biên bản NCBH`, max: 3, star: false }
+  },
+  {
+    id: `SP_RADE`, label: `Ra đề & phản biện kiểm tra định kỳ`, sub: `Ra đề/phản biện GK I, CK I, GK II, CK II`,
+    task: { code: `CM.RD`, axis: `T2`, name: `Ra đề hoặc phản biện đề kiểm tra đánh giá định kỳ (GK, CK) theo phân công`, out: `Bộ đề, ma trận, đặc tả, hướng dẫn chấm và phiếu phản biện`, sl: `Số đề kiểm tra ra đề/phản biện hoàn thành / số được phân công`, cl: `Đúng YCCĐ, chuẩn cấu trúc, bảo mật tuyệt đối`, td: `Trước kỳ kiểm tra tối thiểu 7 ngày`, ev: `Đề, đáp án, biên bản bàn giao`, max: 2.5, star: false }
+  }
+];
+
+const QUICK_CUSTOM_PRESETS = [
+  { name: `Thư ký tổ / nhóm chuyên môn`, out: `Biên bản các buổi sinh hoạt tổ/nhóm chuyên môn, lưu hồ sơ tổ`, criteria: `Đủ số buổi sinh hoạt (2 tuần/lần), ghi chép trung thực, nộp đúng hạn; Sổ biên bản tổ`, axis: `T6`, pts: 1.5, star: false },
+  { name: `Tổ trưởng Công đoàn bộ phận / Công đoàn tổ`, out: `Báo cáo hoạt động công đoàn tổ, hồ sơ chăm lo ĐVCĐ`, criteria: `Triển khai đủ hoạt động CĐ, nắm bắt tâm tư đoàn viên kịp thời; Biên bản CĐ`, axis: `T3`, pts: 1.5, star: false },
+  { name: `Quản lý quỹ tổ chuyên môn`, out: `Sổ thu chi quỹ tổ, bảng công khai tài chính định kỳ`, criteria: `Thu chi đúng quy ước tổ, minh bạch, khớp số dư 100%; Sổ quỹ tổ`, axis: `T4`, pts: 1.0, star: false },
+  { name: `Xếp thời khóa biểu nhà trường`, out: `Thời khóa biểu chính khóa, học thêm, lịch dạy thay/bù`, criteria: `Khoa học, đúng định mức tiết, không chồng chéo phòng/giáo viên; File TKB duyệt`, axis: `T2`, pts: 2.5, star: true }
+];
+
+const ROLE_DEFAULT_CODE = {
+  PHT: `VCQL 02/GD-THPT - Bậc 3`,
+  TTCM: `VCQL 03/GD-THPT - Bậc 3`,
+  TPCM: `VCQL 04/GD-THPT - Bậc 3`,
+  TTVP: `VCQL 03/VP-THPT`,
+  TPVP: `VCQL 04/VP-THPT`,
+  GV3: `V.07.05.15 (Bậc 3)`,
+  GV4: `V.07.05.14 (Bậc 4)`,
+  QLCL: `QLCL 03/GD-THPT (Bậc 3)`
+};
+
+// ============================================================
+// 2. APPLICATION STATE
+// ============================================================
+let appState = {
+  fullname: `Bùi Thị Lệ Quyên`,
+  gender: `Bà`,
+  dept: `Tổ Lý - Địa - Sinh - Công nghệ`,
+  deptCustom: ``,
+  role: `GV3`,
+  rankCode: `V.07.05.15`,
+  subject: `Công nghệ (Nông nghiệp) - Định mức 17 tiết/tuần`,
+  period: `Đánh giá tháng 12 năm 2026 (Năm học 2026 - 2027)`,
+  periodCustom: ``,
+  qdNumber: `225/QĐ-NQB`,
+  assignDate: `30/11/2026`,
+  assigner: `Lê Minh Tài`,
+  principal: `Phạm Thị Giang`,
+  basis: `QĐ số 101/QĐ-NQB; QĐ số 219/QĐ-THPTNQB; QĐ số 220/QĐ-NQB; QĐ số 186/QĐ-THPTNQB`,
+  homeroomClass: `11A4`,
+  teachingClasses: `10A2, 11A4`,
+  selectedKiemNhiem: [`KN_BTD`, `KN_NTCM`, `KN_GVCN`],
+  selectedSpecial: [],
+  customDuties: [],
+  activeAxisTab: `T1`,
+  // Task overrides keyed by task code: { enabled: bool, pts: number, star: bool, locked: bool }
+  taskOverrides: {}
+};
+
+// ============================================================
+// 3. TASK BUILDER & AUTO-BALANCE (70.00 PTS ON 6 AXES)
+// ============================================================
+function getRoleGroup(role) {
+  if (role === `PHT`) return `PHT`;
+  if (role === `TTCM` || role === `TTVP`) return `TT`;
+  if (role === `TPCM` || role === `TPVP`) return `TP`;
+  if (role === `QLCL`) return `QLCL`;
+  if (role.startsWith(`HT_`)) return role;
+  return `GV`;
+}
+
+function getBaseTaskList() {
+  const grp = getRoleGroup(appState.role);
+  let list = [];
+  if (grp.startsWith(`HT_`)) {
+    list = buildSupportTasks(grp);
+  } else {
+    list = (ROLE_BASE_TASKS[grp] || ROLE_BASE_TASKS.GV).map(t => Object.assign({}, t, { source: `base` }));
+  }
+
+  // Append selected QĐ 186 concurrent duties
+  KIEM_NHIEM_186.forEach(kn => {
+    if (appState.selectedKiemNhiem.includes(kn.id)) {
+      kn.tasks.forEach(t => {
+        list.push(Object.assign({}, t, { source: kn.label }));
+      });
+    }
+  });
+
+  // Append selected special academic duties
+  SPECIAL_ACADEMIC_TASKS.forEach(sp => {
+    if (appState.selectedSpecial.includes(sp.id)) {
+      list.push(Object.assign({}, sp.task, { source: sp.label }));
+    }
+  });
+
+  // Append custom duties
+  appState.customDuties.forEach(cd => {
+    list.push({
+      code: cd.code,
+      axis: cd.axis,
+      name: cd.name,
+      out: cd.out || `Sản phẩm theo nhiệm vụ kiêm nhiệm`,
+      sl: cd.criteria || `Số phần việc hoàn thành / số được giao`,
+      cl: `Đạt yêu cầu chất lượng, đúng quy định`,
+      td: `Theo mốc thời gian được giao`,
+      ev: `Hồ sơ, biên bản xác nhận`,
+      max: Number(cd.pts) || 1,
+      star: !!cd.star,
+      source: `Kiêm nhiệm bổ sung`,
+      isCustom: true
+    });
+  });
+
+  // Merge user overrides
+  return list.map(t => {
+    const ov = appState.taskOverrides[t.code] || {};
+    return {
+      code: t.code,
+      axis: t.axis,
+      name: t.name,
+      out: t.out,
+      sl: t.sl,
+      cl: t.cl,
+      td: t.td,
+      ev: t.ev,
+      max: t.max,
+      source: t.source || `base`,
+      isCustom: !!t.isCustom,
+      enabled: ov.enabled !== undefined ? ov.enabled : true,
+      pts: ov.pts !== undefined ? Number(ov.pts) : Number(t.max),
+      star: ov.star !== undefined ? ov.star : !!t.star,
+      locked: !!ov.locked
+    };
+  });
+}
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function roundQuarter(n) {
+  return Math.round(n * 4) / 4;
+}
+
+function rebalanceAllAxes(forceUnlock) {
+  const tasks = getBaseTaskList();
+  const axes = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`];
+  axes.forEach(ax => {
+    const target = AXIS_MAX[ax];
+    const axTasks = tasks.filter(t => t.axis === ax && t.enabled);
+    if (axTasks.length === 0) return;
+
+    if (forceUnlock) {
+      axTasks.forEach(t => {
+        if (appState.taskOverrides[t.code]) appState.taskOverrides[t.code].locked = false;
+        t.locked = false;
+      });
+    }
+
+    const lockedTasks = axTasks.filter(t => t.locked);
+    const flexTasks = axTasks.filter(t => !t.locked);
+
+    let lockedSum = lockedTasks.reduce((s, t) => s + t.pts, 0);
+    let remaining = round2(target - lockedSum);
+
+    // If locked exceed target or no flex tasks, rebalance everything proportionally
+    const pool = (flexTasks.length > 0 && remaining >= 0) ? flexTasks : axTasks;
+    const poolTarget = (flexTasks.length > 0 && remaining >= 0) ? remaining : target;
+
+    const baseWeightSum = pool.reduce((s, t) => s + (t.max > 0 ? t.max : 1), 0);
+    let allocated = 0;
+
+    pool.forEach((t, idx) => {
+      let val = 0;
+      if (idx === pool.length - 1) {
+        val = round2(Math.max(0, poolTarget - allocated));
+      } else {
+        const w = (t.max > 0 ? t.max : 1) / baseWeightSum;
+        val = roundQuarter(poolTarget * w);
+        // keep within sensible bounds
+        if (allocated + val > poolTarget) val = round2(Math.max(0, poolTarget - allocated));
+        allocated = round2(allocated + val);
+      }
+      if (!appState.taskOverrides[t.code]) appState.taskOverrides[t.code] = {};
+      appState.taskOverrides[t.code].pts = val;
+      appState.taskOverrides[t.code].enabled = true;
+    });
+  });
+  renderAll();
+  saveState();
+  if (forceUnlock) showStatus(`Đã cân đối tự động đủ 70,00 điểm trên cả 6 trục (T1=25, T2=10, T3=10, T4=10, T5=8, T6=7).`, `success`);
+}
+
+function getAxisTotals(tasks) {
+  const totals = { T1: 0, T2: 0, T3: 0, T4: 0, T5: 0, T6: 0, total: 0 };
+  tasks.forEach(t => {
+    if (!t.enabled) return;
+    totals[t.axis] = round2(totals[t.axis] + Number(t.pts || 0));
+  });
+  totals.total = round2(totals.T1 + totals.T2 + totals.T3 + totals.T4 + totals.T5 + totals.T6);
+  return totals;
+}
+
+// ============================================================
+// 4. EVENT HANDLERS (Hoisted function declarations)
+// ============================================================
+function onFieldChange() {
+  const getV = id => {
+    const el = document.getElementById(id);
+    return el ? el.value : ``;
+  };
+  appState.fullname = getV(`inp-fullname`);
+  appState.gender = getV(`inp-gender`);
+  appState.dept = getV(`inp-dept`);
+  appState.deptCustom = getV(`inp-dept-custom`);
+  appState.rankCode = getV(`inp-rank-code`);
+  appState.subject = getV(`inp-subject`);
+  appState.period = getV(`inp-period`);
+  appState.periodCustom = getV(`inp-period-custom`);
+  appState.qdNumber = getV(`inp-qd-number`);
+  appState.assignDate = getV(`inp-assign-date`);
+  appState.assigner = getV(`inp-assigner`);
+  appState.principal = getV(`inp-principal`);
+  appState.basis = getV(`inp-basis`);
+  appState.homeroomClass = getV(`inp-homeroom-class`);
+  appState.teachingClasses = getV(`inp-teaching-classes`);
+  renderDocuments();
+  saveState();
+}
+
+function onDeptChange() {
+  const sel = document.getElementById(`inp-dept`);
+  const wrap = document.getElementById(`wrap-dept-custom`);
+  if (sel && wrap) {
+    wrap.classList.toggle(`hidden`, sel.value !== `__custom__`);
+  }
+  onFieldChange();
+}
+
+function onPeriodChange() {
+  const sel = document.getElementById(`inp-period`);
+  const wrap = document.getElementById(`wrap-period-custom`);
+  if (sel && wrap) {
+    wrap.classList.toggle(`hidden`, sel.value !== `__custom__`);
+  }
+  onFieldChange();
+}
+
+function onRoleChange() {
+  const sel = document.getElementById(`inp-role`);
+  if (!sel) return;
+  appState.role = sel.value;
+  if (ROLE_DEFAULT_CODE[appState.role]) {
+    appState.rankCode = ROLE_DEFAULT_CODE[appState.role];
+    const rc = document.getElementById(`inp-rank-code`);
+    if (rc) rc.value = appState.rankCode;
+  } else if (SUPPORT_ROLE_META[appState.role]) {
+    appState.rankCode = `HT-${SUPPORT_ROLE_META[appState.role].codePrefix}`;
+    const rc = document.getElementById(`inp-rank-code`);
+    if (rc) rc.value = appState.rankCode;
+  }
+  appState.taskOverrides = {};
+  rebalanceAllAxes(true);
+}
+
+function toggleKiemNhiem(id) {
+  const idx = appState.selectedKiemNhiem.indexOf(id);
+  if (idx >= 0) {
+    appState.selectedKiemNhiem.splice(idx, 1);
+  } else {
+    appState.selectedKiemNhiem.push(id);
+  }
+  updateGvcnBoxVisibility();
+  rebalanceAllAxes(false);
+}
+
+function toggleSpecialAcademic(id) {
+  const idx = appState.selectedSpecial.indexOf(id);
+  if (idx >= 0) {
+    appState.selectedSpecial.splice(idx, 1);
+  } else {
+    appState.selectedSpecial.push(id);
+  }
+  rebalanceAllAxes(false);
+}
+
+function addQuickCustom(index) {
+  const p = QUICK_CUSTOM_PRESETS[index];
+  if (!p) return;
+  const code = `KNK.${String(appState.customDuties.length + 1).padStart(2, `0`)}`;
+  appState.customDuties.push({
+    code,
+    name: p.name,
+    out: p.out,
+    criteria: p.criteria,
+    axis: p.axis,
+    pts: p.pts,
+    star: p.star
+  });
+  rebalanceAllAxes(false);
+  showStatus(`Đã thêm nhiệm vụ kiêm nhiệm "${p.name}" vào trục ${p.axis} và cân đối lại điểm.`, `success`);
+}
+
+function addCustomDutyFromForm() {
+  const nameEl = document.getElementById(`cust-name`);
+  const outEl = document.getElementById(`cust-output`);
+  const critEl = document.getElementById(`cust-criteria`);
+  const axisEl = document.getElementById(`cust-axis`);
+  const ptsEl = document.getElementById(`cust-points`);
+  const starEl = document.getElementById(`cust-star`);
+  if (!nameEl || !axisEl || !ptsEl) return;
+
+  const name = nameEl.value.trim();
+  if (!name) {
+    showStatus(`Vui lòng nhập tên nhiệm vụ kiêm nhiệm trước khi thêm.`, `error`);
+    nameEl.focus();
+    return;
+  }
+  const code = `KNK.${String(appState.customDuties.length + 1).padStart(2, `0`)}`;
+  appState.customDuties.push({
+    code,
+    name,
+    out: outEl ? outEl.value.trim() : ``,
+    criteria: critEl ? critEl.value.trim() : ``,
+    axis: axisEl.value,
+    pts: Math.max(0.25, Number(ptsEl.value) || 1),
+    star: starEl ? starEl.checked : false
+  });
+  nameEl.value = ``;
+  if (outEl) outEl.value = ``;
+  if (critEl) critEl.value = ``;
+  if (starEl) starEl.checked = false;
+
+  rebalanceAllAxes(false);
+  showStatus(`Đã thêm "${name}" vào Quyết định và Biểu mẫu 02.`, `success`);
+}
+
+function removeCustomDuty(code) {
+  appState.customDuties = appState.customDuties.filter(d => d.code !== code);
+  delete appState.taskOverrides[code];
+  rebalanceAllAxes(false);
+}
+
+function setAxisTab(axis) {
+  appState.activeAxisTab = axis;
+  renderTaskManager();
+  saveState();
+}
+
+function toggleTaskEnabled(code) {
+  if (!appState.taskOverrides[code]) appState.taskOverrides[code] = {};
+  const tasks = getBaseTaskList();
+  const t = tasks.find(x => x.code === code);
+  const curr = t ? t.enabled : true;
+  appState.taskOverrides[code].enabled = !curr;
+  appState.taskOverrides[code].locked = false;
+  rebalanceAllAxes(false);
+}
+
+function toggleTaskStar(code) {
+  if (!appState.taskOverrides[code]) appState.taskOverrides[code] = {};
+  const tasks = getBaseTaskList();
+  const t = tasks.find(x => x.code === code);
+  const curr = t ? t.star : false;
+  appState.taskOverrides[code].star = !curr;
+  renderAll();
+  saveState();
+}
+
+function updateTaskPoints(code, valStr) {
+  const val = Math.max(0, Number(valStr) || 0);
+  if (!appState.taskOverrides[code]) appState.taskOverrides[code] = {};
+  appState.taskOverrides[code].pts = round2(val);
+  appState.taskOverrides[code].locked = true;
+  appState.taskOverrides[code].enabled = true;
+  rebalanceAllAxes(false);
+}
+
+function loadPreset(presetKey) {
+  appState.taskOverrides = {};
+  appState.customDuties = [];
+  if (presetKey === `gv_cn_doan`) {
+    Object.assign(appState, {
+      fullname: `Bùi Thị Lệ Quyên`, gender: `Bà`, dept: `Tổ Lý - Địa - Sinh - Công nghệ`,
+      role: `GV3`, rankCode: `V.07.05.15`, subject: `Công nghệ (Nông nghiệp) - Định mức 17 tiết/tuần`,
+      period: `Đánh giá tháng 12 năm 2026 (Năm học 2026 - 2027)`, qdNumber: `225/QĐ-NQB`, assignDate: `30/11/2026`,
+      assigner: `Lê Minh Tài`, principal: `Phạm Thị Giang`, homeroomClass: `11A4`, teachingClasses: `10A2, 11A4`,
+      selectedKiemNhiem: [`KN_BTD`, `KN_NTCM`, `KN_GVCN`], selectedSpecial: []
+    });
+  } else if (presetKey === `ttcm_toantin`) {
+    Object.assign(appState, {
+      fullname: `Phạm Thành Trung`, gender: `Ông`, dept: `Tổ Toán - Tin`,
+      role: `TTCM`, rankCode: `VCQL 03/GD-THPT - Bậc 3`, subject: `Toán học`,
+      period: `Tháng 9, tháng 10 và tháng 11 năm 2026 (đánh giá gộp 03 tháng đầu năm học)`, qdNumber: `226/QĐ-NQB`, assignDate: `30/11/2026`,
+      assigner: `Bùi Việt Hùng (PHT phụ trách)`, principal: `Phạm Thị Giang`, homeroomClass: ``, teachingClasses: `12A1, 12A3`,
+      selectedKiemNhiem: [], selectedSpecial: [`SP_ONTN`, `SP_NCBH`]
+    });
+  } else if (presetKey === `gv_toan_12`) {
+    Object.assign(appState, {
+      fullname: `Lê Hoàng Thi Sỹ`, gender: `Ông`, dept: `Tổ Toán - Tin`,
+      role: `GV3`, rankCode: `V.07.05.15`, subject: `Toán học - Khối 12`,
+      period: `Đánh giá tháng 12 năm 2026 (Năm học 2026 - 2027)`, qdNumber: `227/QĐ-NQB`, assignDate: `05/12/2026`,
+      assigner: `Phạm Thành Trung`, principal: `Phạm Thị Giang`, homeroomClass: `12A1`, teachingClasses: `12A1, 12A2, 12A5`,
+      selectedKiemNhiem: [`KN_GVCN`], selectedSpecial: [`SP_ONTN`, `SP_HSG`, `SP_RADE`]
+    });
+  } else if (presetKey === `pht`) {
+    Object.assign(appState, {
+      fullname: `Bùi Việt Hùng`, gender: `Ông`, dept: `Ban Giám hiệu`,
+      role: `PHT`, rankCode: `VCQL 02/GD-THPT - Bậc 4`, subject: `Phụ trách Chuyên môn & Khảo thí`,
+      period: `Đánh giá tháng 12 năm 2026 (Năm học 2026 - 2027)`, qdNumber: `221/QĐ-NQB`, assignDate: `30/11/2026`,
+      assigner: `Phạm Thị Giang`, principal: `Phạm Thị Giang`, homeroomClass: ``, teachingClasses: ``,
+      selectedKiemNhiem: [], selectedSpecial: []
+    });
+  } else if (presetKey === `van_phong`) {
+    Object.assign(appState, {
+      fullname: `Nguyễn Thị Lan Anh`, gender: `Bà`, dept: `Tổ Văn phòng`,
+      role: `HT_VANTHU`, rankCode: `HT-VT`, subject: `Văn thư - Lưu trữ`,
+      period: `Đánh giá tháng 12 năm 2026 (Năm học 2026 - 2027)`, qdNumber: `228/QĐ-NQB`, assignDate: `30/11/2026`,
+      assigner: `Tổ trưởng Tổ Văn phòng`, principal: `Phạm Thị Giang`, homeroomClass: ``, teachingClasses: ``,
+      selectedKiemNhiem: [], selectedSpecial: []
+    });
+  }
+  syncInputsFromState();
+  rebalanceAllAxes(true);
+  showStatus(`Đã nạp mẫu hồ sơ "${appState.fullname}" và tự động cân đối đủ 70,00 điểm.`, `success`);
+}
+
+function handleResetForm(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Nhấn lại để xác nhận đặt lại`;
+    setTimeout(() => {
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Đặt lại mẫu`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Đặt lại mẫu`;
+  loadPreset(`gv_cn_doan`);
+}
+
+function showStatus(msg, type) {
+  const b = document.getElementById(`status-banner`);
+  const t = document.getElementById(`status-text`);
+  if (!b || !t) return;
+  b.className = `status-banner ${type === `error` ? `is-error` : `is-success`}`;
+  t.textContent = msg;
+}
+
+function hideStatus() {
+  const b = document.getElementById(`status-banner`);
+  if (b) b.classList.add(`hidden`);
+}
+
+// ============================================================
+// 5. RENDERING UI & DOCUMENTS
+// ============================================================
+function syncInputsFromState() {
+  const setV = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.value = v || ``;
+  };
+  setV(`inp-fullname`, appState.fullname);
+  setV(`inp-gender`, appState.gender);
+  setV(`inp-dept`, appState.dept);
+  setV(`inp-dept-custom`, appState.deptCustom);
+  setV(`inp-role`, appState.role);
+  setV(`inp-rank-code`, appState.rankCode);
+  setV(`inp-subject`, appState.subject);
+  setV(`inp-period`, appState.period);
+  setV(`inp-period-custom`, appState.periodCustom);
+  setV(`inp-qd-number`, appState.qdNumber);
+  setV(`inp-assign-date`, appState.assignDate);
+  setV(`inp-assigner`, appState.assigner);
+  setV(`inp-principal`, appState.principal);
+  setV(`inp-basis`, appState.basis);
+  setV(`inp-homeroom-class`, appState.homeroomClass);
+  setV(`inp-teaching-classes`, appState.teachingClasses);
+
+  const wDept = document.getElementById(`wrap-dept-custom`);
+  if (wDept) wDept.classList.toggle(`hidden`, appState.dept !== `__custom__`);
+  const wPer = document.getElementById(`wrap-period-custom`);
+  if (wPer) wPer.classList.toggle(`hidden`, appState.period !== `__custom__`);
+  updateGvcnBoxVisibility();
+}
+
+function updateGvcnBoxVisibility() {
+  const box = document.getElementById(`gvcn-conditional-box`);
+  if (!box) return;
+  const isGvcn = appState.selectedKiemNhiem.includes(`KN_GVCN`);
+  box.classList.toggle(`hidden`, !isGvcn);
+}
+
+function renderKpiStrip(totals) {
+  const el = document.getElementById(`kpi-strip-inner`);
+  if (!el) return;
+  const axes = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`];
+  let html = axes.map(ax => {
+    const ok = Math.abs(totals[ax] - AXIS_MAX[ax]) < 0.01;
+    return `<div class="axis-tile ${ok ? `is-ok` : `is-warn`}">
+      <span class="axis-tile-label">${ax} / ${AXIS_MAX[ax]}Đ</span>
+      <span class="axis-tile-val">${formatVn(totals[ax])}</span>
+      <span class="axis-tile-sub">${ok ? `Đủ chuẩn` : `Lệch ${formatVn(round2(totals[ax] - AXIS_MAX[ax]))}`}</span>
+    </div>`;
+  }).join(``);
+  const totOk = Math.abs(totals.total - 70) < 0.01;
+  html += `<div class="axis-tile total-tile ${totOk ? `is-ok` : `is-warn`}">
+    <span class="axis-tile-label">TỔNG 6 TRỤC</span>
+    <span class="axis-tile-val">${formatVn(totals.total)} / 70</span>
+    <span class="axis-tile-sub">${totOk ? `Chuẩn Quy chế 220` : `Cần cân đối lại`}</span>
+  </div>`;
+  el.innerHTML = html;
+
+  const badge = document.getElementById(`balance-badge`);
+  if (badge) {
+    badge.textContent = `Tổng: ${formatVn(totals.total)} / 70,00 điểm`;
+  }
+}
+
+function renderChecklists() {
+  const knEl = document.getElementById(`kiemnhiem-list`);
+  if (knEl) {
+    knEl.innerHTML = KIEM_NHIEM_186.map(kn => {
+      const checked = appState.selectedKiemNhiem.includes(kn.id);
+      return `<label class="check-card ${checked ? `is-checked` : ``}">
+        <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleKiemNhiem('${kn.id}')">
+        <span class="check-card-text">
+          <strong>${esc(kn.label)}</strong>
+          <span class="check-card-code">${esc(kn.appendix)}</span>
+        </span>
+      </label>`;
+    }).join(``);
+  }
+
+  const spEl = document.getElementById(`special-academic-list`);
+  if (spEl) {
+    spEl.innerHTML = SPECIAL_ACADEMIC_TASKS.map(sp => {
+      const checked = appState.selectedSpecial.includes(sp.id);
+      return `<label class="check-card ${checked ? `is-checked` : ``}">
+        <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleSpecialAcademic('${sp.id}')">
+        <span class="check-card-text">
+          <strong>${esc(sp.label)}</strong>
+          <span class="check-card-code">${esc(sp.sub)}</span>
+        </span>
+      </label>`;
+    }).join(``);
+  }
+
+  const chipEl = document.getElementById(`quick-custom-chips`);
+  if (chipEl) {
+    chipEl.innerHTML = QUICK_CUSTOM_PRESETS.map((p, idx) =>
+      `<button type="button" class="btn btn-secondary btn-sm" onclick="addQuickCustom(${idx})">+ ${esc(p.name)}</button>`
+    ).join(``);
+  }
+
+  const custEl = document.getElementById(`custom-duties-container`);
+  if (custEl) {
+    if (appState.customDuties.length === 0) {
+      custEl.innerHTML = `<p class="task-desc">Chưa có nhiệm vụ kiêm nhiệm bổ sung nào.</p>`;
+    } else {
+      custEl.innerHTML = appState.customDuties.map(cd => `
+        <div class="custom-duty-item">
+          <div>
+            <span class="code-badge">${esc(cd.code)} · ${cd.axis}</span>
+            <p class="task-name">${esc(cd.name)}</p>
+            <p class="task-desc">${esc(cd.out)}</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="removeCustomDuty('${cd.code}')">Xóa</button>
+        </div>
+      `).join(``);
+    }
+  }
+}
+
+function renderTaskManager() {
+  const tasks = getBaseTaskList();
+  const totals = getAxisTotals(tasks);
+  const tabsEl = document.getElementById(`axis-tabs`);
+  if (tabsEl) {
+    tabsEl.innerHTML = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`].map(ax => `
+      <button type="button" role="tab" class="axis-tab ${appState.activeAxisTab === ax ? `is-active` : ``}" onclick="setAxisTab('${ax}')">
+        ${ax} (${formatVn(totals[ax])}/${AXIS_MAX[ax]})
+      </button>
+    `).join(``);
+  }
+
+  const listEl = document.getElementById(`axis-task-list`);
+  if (listEl) {
+    const filtered = tasks.filter(t => t.axis === appState.activeAxisTab);
+    listEl.innerHTML = filtered.map(t => `
+      <div class="task-row ${t.enabled ? `is-selected` : `is-inactive`}">
+        <input type="checkbox" aria-label="Chọn nhiệm vụ ${esc(t.code)}" ${t.enabled ? `checked` : ``} onchange="toggleTaskEnabled('${t.code}')">
+        <div>
+          <div class="task-meta">
+            <span class="code-badge">${esc(t.code)}</span>
+            ${t.source !== `base` ? `<span class="code-badge">${esc(t.source)}</span>` : ``}
+            <button type="button" class="star-toggle ${t.star ? `is-star` : ``}" onclick="toggleTaskStar('${t.code}')">
+              ${t.star ? `★ Trọng tâm (*)` : `☆ Đánh dấu (*)`}
+            </button>
+          </div>
+          <p class="task-name">${esc(t.name)}</p>
+          <p class="task-desc">Đầu ra: ${esc(t.out)}</p>
+        </div>
+        <div class="task-pts-box">
+          <input type="number" class="task-pts-input" min="0" max="${AXIS_MAX[t.axis]}" step="0.25" value="${t.enabled ? t.pts : 0}" ${t.enabled ? `` : `disabled`} onchange="updateTaskPoints('${t.code}', this.value)" aria-label="Điểm giao mã ${esc(t.code)}">
+          <span class="task-pts-max">Gốc: ${formatVn(t.max)}đ</span>
+        </div>
+      </div>
+    `).join(``);
+  }
+}
+
+function getResolvedInfo() {
+  const dept = appState.dept === `__custom__` ? (appState.deptCustom || `Tổ chuyên môn`) : appState.dept;
+  const period = appState.period === `__custom__` ? (appState.periodCustom || `Năm học 2026 - 2027`) : appState.period;
+  const roleSelect = document.getElementById(`inp-role`);
+  let roleLabel = `Giáo viên THPT`;
+  if (roleSelect && roleSelect.selectedIndex >= 0) {
+    roleLabel = roleSelect.options[roleSelect.selectedIndex].text.replace(/\s*\(.*?\)\s*/g, ``).trim();
+  }
+  const knLabels = KIEM_NHIEM_186.filter(k => appState.selectedKiemNhiem.includes(k.id)).map(k => {
+    if (k.id === `KN_GVCN` && appState.homeroomClass.trim()) {
+      return `Giáo viên chủ nhiệm lớp ${appState.homeroomClass.trim()}`;
+    }
+    return k.label;
+  });
+  const spLabels = SPECIAL_ACADEMIC_TASKS.filter(s => appState.selectedSpecial.includes(s.id)).map(s => s.label);
+  const custLabels = appState.customDuties.map(c => c.name);
+  const allConcurrent = [...knLabels, ...spLabels, ...custLabels];
+
+  // Parse date parts for "Nho Quan, ngày ... tháng ... năm ..."
+  let dateLine = `Nho Quan, ngày 30 tháng 11 năm 2026`;
+  const m = (appState.assignDate || ``).match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (m) {
+    dateLine = `Nho Quan, ngày ${m[1].padStart(2, `0`)} tháng ${m[2].padStart(2, `0`)} năm ${m[3]}`;
+  } else if (appState.assignDate) {
+    dateLine = `Nho Quan, ngày ${appState.assignDate}`;
+  }
+
+  return { dept, period, roleLabel, allConcurrent, dateLine };
+}
+
+function renderDocuments() {
+  const tasks = getBaseTaskList().filter(t => t.enabled);
+  const totals = getAxisTotals(tasks);
+  const info = getResolvedInfo();
+
+  const summaryEl = document.getElementById(`preview-summary-line`);
+  if (summaryEl) {
+    summaryEl.textContent = `${appState.fullname || `Chưa nhập tên`} · ${info.roleLabel} · ${tasks.length} mã nhiệm vụ · ${info.allConcurrent.length} kiêm nhiệm`;
+  }
+
+  const isGvcn = appState.selectedKiemNhiem.includes(`KN_GVCN`);
+  const classSummary = isGvcn
+    ? `Chủ nhiệm lớp: ${appState.homeroomClass || `……`}; Các lớp giảng dạy: ${appState.teachingClasses || `……`}`
+    : (appState.teachingClasses ? `Các lớp giảng dạy: ${appState.teachingClasses}` : ``);
+
+  // PAGE 1: PORTRAIT DECISION
+  const p1 = document.getElementById(`doc-page-1`);
+  if (p1) {
+    p1.innerHTML = `
+      <table class="doc-header-table">
+        <tr>
+          <td style="width: 44%;">
+            <div class="doc-org-sub">SỞ GD&amp;ĐT TỈNH NINH BÌNH</div>
+            <div class="doc-org-main">TRƯỜNG THPT NHO QUAN B</div>
+            <div class="doc-rule-short"></div>
+            <div class="doc-so-qd">Số: ${esc(appState.qdNumber || `…/QĐ-NQB`)}</div>
+          </td>
+          <td style="width: 56%;">
+            <div class="doc-motto-top">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div class="doc-motto-sub">Độc lập - Tự do - Hạnh phúc</div>
+            <div class="doc-rule-short"></div>
+            <div class="doc-date-ital">${esc(info.dateLine)}</div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="doc-title-center">
+        <p class="doc-title-main">QUYẾT ĐỊNH</p>
+        <p class="doc-title-sub">Về việc giao nhiệm vụ, chỉ tiêu và sản phẩm đánh giá chất lượng viên chức<br>(Kỳ theo dõi: ${esc(info.period)})</p>
+      </div>
+
+      <p class="doc-auth-line">HIỆU TRƯỞNG TRƯỜNG THPT NHO QUAN B</p>
+
+      <div class="doc-cancu">
+        <p>Căn cứ Luật Viên chức số 129/2025/QH15 ngày 10/12/2025 và Luật Nhà giáo số 73/2025/QH15 ngày 16/6/2025;</p>
+        <p>Căn cứ Nghị định số 232/2026/NĐ-CP và Nghị định số 233/2026/NĐ-CP ngày 26/6/2026 của Chính phủ quy định về vị trí việc làm và đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức;</p>
+        <p>Căn cứ Hướng dẫn số 10/HD-SGDĐT ngày 30/10/2026 của Sở GD&amp;ĐT tỉnh Ninh Bình về đánh giá, xếp loại chất lượng cơ sở giáo dục công lập và viên chức;</p>
+        <p>Căn cứ Quyết định số 219/QĐ-THPTNQB ngày 26/11/2026 ban hành Danh mục sản phẩm, công việc đánh giá viên chức và Quyết định số 186/QĐ-THPTNQB ngày 30/11/2026 bổ sung Danh mục theo nhiệm vụ kiêm nhiệm;</p>
+        <p>Căn cứ Quyết định số 220/QĐ-NQB ngày 27/11/2026 ban hành Quy chế đánh giá, xếp loại chất lượng tổ chuyên môn, Tổ Văn phòng và viên chức Trường THPT Nho Quan B năm học 2026 - 2027;</p>
+        <p>Căn cứ ${esc(appState.basis || `kế hoạch phân công chuyên môn năm học 2026 - 2027`)} và xét đề nghị của Tổ trưởng ${esc(info.dept)}.</p>
+      </div>
+
+      <p class="doc-auth-line">QUYẾT ĐỊNH:</p>
+
+      <div class="doc-dieu">
+        <p class="indent"><strong>Điều 1.</strong> Giao danh mục nhiệm vụ, chỉ tiêu, sản phẩm đầu ra và điểm số KPI đánh giá chất lượng viên chức theo 06 trục công việc với tổng điểm tối đa <strong>70,00 điểm</strong> (chi tiết tại Biểu mẫu 02 kèm theo) trong kỳ <strong>${esc(info.period)}</strong> cho:</p>
+        <ul class="doc-bullets">
+          <li>• ${esc(appState.gender)}: <strong>${esc(appState.fullname || `…………………………`)}</strong></li>
+          <li>• Chức vụ / Vị trí việc làm: <strong>${esc(info.roleLabel)}</strong> (Mã vị trí/Bậc: ${esc(appState.rankCode || `……`)})</li>
+          <li>• Đơn vị công tác: <strong>${esc(info.dept)}</strong>, Trường THPT Nho Quan B</li>
+          <li>• Nhiệm vụ chuyên môn chính: <strong>${esc(appState.subject || `Theo phân công chuyên môn`)}</strong>${classSummary ? ` (${esc(classSummary)})` : ``}</li>
+          <li>• Nhiệm vụ kiêm nhiệm &amp; trọng tâm bổ sung: <strong>${info.allConcurrent.length > 0 ? esc(info.allConcurrent.join(`; `)) : `Không`}</strong></li>
+        </ul>
+
+        <p class="indent"><strong>Điều 2.</strong> ${esc(appState.gender)} <strong>${esc(appState.fullname || `…………`)}</strong> có trách nhiệm triển khai thực hiện các nhiệm vụ được giao bảo đảm yêu cầu “sáu rõ” và “một xuyên suốt”; cập nhật kết quả, minh chứng đầy đủ và tự chấm điểm đúng thời hạn quy định tại Điều 21 Quy chế đánh giá ban hành kèm theo Quyết định số 220/QĐ-NQB. Tổ trưởng ${esc(info.dept)} chịu trách nhiệm theo dõi, xác nhận và đánh giá kết quả thực hiện hằng tháng.</p>
+
+        <p class="indent"><strong>Điều 3.</strong> Quyết định này có hiệu lực kể từ ngày ký. Các Phó Hiệu trưởng, Tổ trưởng ${esc(info.dept)}, Tổ Văn phòng và ${esc(appState.gender)} ${esc(appState.fullname || `…………`)} chịu trách nhiệm thi hành Quyết định này./.</p>
+      </div>
+
+      <table class="doc-sign-table">
+        <tr>
+          <td style="width: 52%;">
+            <strong><em>Nơi nhận:</em></strong><br>
+            - Như Điều 3;<br>
+            - Ban Giám hiệu (để theo dõi);<br>
+            - Lưu: VT, Hồ sơ tổ.
+          </td>
+          <td class="doc-sign-right">
+            <strong>HIỆU TRƯỞNG</strong><br>
+            <div style="height: 44pt;"></div>
+            <strong>${esc(appState.principal || `Phạm Thị Giang`)}</strong>
+          </td>
+        </tr>
+      </table>
+    `;
+  }
+
+  // PAGE 2: LANDSCAPE BIỂU MẪU 02 (9-COLUMN TABLE)
+  const p2 = document.getElementById(`doc-page-2`);
+  if (p2) {
+    let rowsHtml = ``;
+    let rowIdx = 1;
+    [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`].forEach(ax => {
+      const axTasks = tasks.filter(t => t.axis === ax);
+      rowsHtml += `<tr class="tr-axis">
+        <td colspan="8">${esc(AXIS_NAMES[ax])} (Điểm chuẩn: ${AXIS_MAX[ax]},00 điểm)</td>
+        <td style="text-align:right;">${formatVn(totals[ax])}</td>
+      </tr>`;
+      axTasks.forEach(t => {
+        const starMark = t.star ? ` <strong>(*)</strong>` : ``;
+        rowsHtml += `<tr>
+          <td style="text-align:center;">${rowIdx++}</td>
+          <td style="text-align:center; font-weight:700;">${esc(t.code)}</td>
+          <td style="text-align:center;">${t.axis}</td>
+          <td>${esc(t.name)}${starMark}</td>
+          <td>${esc(t.out)}</td>
+          <td>${esc(t.sl)}</td>
+          <td>${esc(t.cl)}</td>
+          <td><strong>Tiến độ:</strong> ${esc(t.td)}<br><strong>Minh chứng:</strong> ${esc(t.ev)}</td>
+          <td style="text-align:right; font-weight:700;">${formatVn(t.pts)}</td>
+        </tr>`;
+      });
+    });
+
+    rowsHtml += `<tr class="tr-total">
+      <td colspan="8" style="text-align:center;">TỔNG ĐIỂM GIAO 06 TRỤC (T1=${formatVn(totals.T1)}; T2=${formatVn(totals.T2)}; T3=${formatVn(totals.T3)}; T4=${formatVn(totals.T4)}; T5=${formatVn(totals.T5)}; T6=${formatVn(totals.T6)})</td>
+      <td style="text-align:right;">${formatVn(totals.total)}</td>
+    </tr>`;
+
+    p2.innerHTML = `
+      <table class="doc-header-table" style="margin-bottom:4pt;">
+        <tr>
+          <td style="width:45%;">
+            <div class="doc-org-sub" style="font-size:10pt;">SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH NINH BÌNH</div>
+            <div class="doc-org-main" style="font-size:10.5pt;">TRƯỜNG THPT NHO QUAN B</div>
+          </td>
+          <td style="width:55%;">
+            <div class="doc-motto-top" style="font-size:10pt;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div class="doc-motto-sub" style="font-size:10.5pt;">Độc lập - Tự do - Hạnh phúc</div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="bm02-title">
+        <h2>DANH MỤC SẢN PHẨM, CÔNG VIỆC GIAO CHO VIÊN CHỨC (BIỂU MẪU 02)</h2>
+        <p>(Kèm theo Quyết định số ${esc(appState.qdNumber || `…/QĐ-NQB`)} ngày ${esc(appState.assignDate || `…/…/2026`)} của Hiệu trưởng Trường THPT Nho Quan B)</p>
+      </div>
+
+      <div class="bm02-info">
+        <p>• Họ và tên: <strong>${esc(appState.fullname || `………………`)}</strong> &nbsp;|&nbsp; Đơn vị: <strong>${esc(info.dept)}</strong> &nbsp;|&nbsp; Vị trí việc làm: <strong>${esc(info.roleLabel)}</strong> &nbsp;|&nbsp; Mã vị trí/Bậc: <strong>${esc(appState.rankCode || `……`)}</strong></p>
+        <p>• Kỳ theo dõi: <strong>${esc(info.period)}</strong> &nbsp;|&nbsp; Nhiệm vụ chuyên môn: <strong>${esc(appState.subject || `……`)}</strong>${isGvcn ? ` &nbsp;|&nbsp; Chủ nhiệm lớp: <strong>${esc(appState.homeroomClass || `……`)}</strong>` : ``}${appState.teachingClasses ? ` &nbsp;|&nbsp; Các lớp giảng dạy: <strong>${esc(appState.teachingClasses)}</strong>` : ``}</p>
+        <p>• Nhiệm vụ kiêm nhiệm / trọng tâm: <strong>${info.allConcurrent.length > 0 ? esc(info.allConcurrent.join(`; `)) : `Theo phân công vị trí việc làm`}</strong></p>
+      </div>
+
+      <table class="bm02-table">
+        <thead>
+          <tr>
+            <th style="width:3.5%;">TT</th>
+            <th style="width:8%;">Mã SP</th>
+            <th style="width:4.5%;">Trục</th>
+            <th style="width:19%;">Nhiệm vụ được giao (* trọng tâm)</th>
+            <th style="width:14%;">Sản phẩm đầu ra</th>
+            <th style="width:14%;">Số lượng (20%)</th>
+            <th style="width:16%;">Chất lượng &amp; Mục tiêu (65%)</th>
+            <th style="width:15%;">Tiến độ (15%) &amp; Minh chứng</th>
+            <th style="width:6%;">Điểm giao</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+
+      <p class="bm02-note">Ghi chú: Các công việc đánh dấu (*) là mục tiêu trọng tâm theo khoản 2 Điều 19 Quy chế ban hành kèm theo Quyết định số 220/QĐ-NQB. Viên chức đạt loại Hoàn thành xuất sắc nhiệm vụ phải hoàn thành 100% mục tiêu trọng tâm (SL và CL &ge; 90). Giữ tổng điểm giao từng trục (T1=25; T2=10; T3=10; T4=10; T5=8; T6=7) khi điều chỉnh. Chuyển mã, chỉ tiêu và điểm giao sang Biểu mẫu 03 để tự chấm và tổ đánh giá.</p>
+
+      <table class="bm02-sign-table">
+        <tr>
+          <td>
+            <strong>VIÊN CHỨC NHẬN NHIỆM VỤ</strong><br>
+            <em>(Ký và ghi rõ họ tên)</em>
+            <div style="height:34pt;"></div>
+            <strong>${esc(appState.fullname || ``)}</strong>
+          </td>
+          <td>
+            <strong>DUYỆT CỦA BAN GIÁM HIỆU</strong><br>
+            <em>(Ký, đóng dấu)</em>
+            <div style="height:34pt;"></div>
+            <strong>${esc(appState.principal || `Phạm Thị Giang`)}</strong>
+          </td>
+          <td>
+            <em>${esc(info.dateLine)}</em><br>
+            <strong>NGƯỜI GIAO NHIỆM VỤ</strong><br>
+            <em>(Ký và ghi rõ họ tên)</em>
+            <div style="height:22pt;"></div>
+            <strong>${esc(appState.assigner || ``)}</strong>
+          </td>
+        </tr>
+      </table>
+    `;
+  }
+}
+
+function renderAll() {
+  const tasks = getBaseTaskList();
+  const totals = getAxisTotals(tasks);
+  renderKpiStrip(totals);
+  renderChecklists();
+  renderTaskManager();
+  renderDocuments();
+}
+
+// ============================================================
+// 6. FILE EXPORTS (Studio shim UTF-8 BOM + Standalone Blob fallback)
+// ============================================================
+function getExportBaseFilename() {
+  const clean = (appState.fullname || `Vien_chuc`).normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``).replace(/đ/g, `d`).replace(/Đ/g, `D`).replace(/[^a-zA-Z0-9]+/g, `_`).replace(/^_|_$/g, ``);
+  return `Quyet_dinh_BM02_${clean}_2026_2027`;
+}
+
+function buildWordCompatibleHtml(isForWord) {
+  const p1 = document.getElementById(`doc-page-1`);
+  const p2 = document.getElementById(`doc-page-2`);
+  const p1Html = p1 ? p1.innerHTML : ``;
+  const p2Html = p2 ? p2.innerHTML : ``;
+
+  const wordNs = isForWord
+    ? `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">`
+    : `<html lang="vi">`;
+
+  const wordXml = isForWord
+    ? `<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->`
+    : ``;
+
+  return `\uFEFF<!DOCTYPE html>
+${wordNs}
+<head>
+<meta charset="UTF-8">
+<title>${esc(getExportBaseFilename())}</title>
+${wordXml}
+<style>
+@page Section1 { size: 210mm 297mm; margin: 18mm 18mm 18mm 24mm; }
+@page Section2 { size: 297mm 210mm; mso-page-orientation: landscape; margin: 12mm 14mm 14mm 14mm; }
+body { font-family: 'Times New Roman', Times, serif; color: #000000; background: #ffffff; margin: 0; padding: 0; }
+.Section1 { page: Section1; font-size: 12.5pt; line-height: 1.42; }
+.Section2 { page: Section2; font-size: 10pt; line-height: 1.32; }
+.page-break { page-break-before: always; break-before: page; }
+table { border-collapse: collapse; width: 100%; }
+.doc-header-table td { vertical-align: top; text-align: center; padding: 0; }
+.doc-org-sub { font-size: 11.5pt; text-transform: uppercase; }
+.doc-org-main { font-size: 12pt; font-weight: bold; text-transform: uppercase; }
+.doc-motto-top { font-size: 11.5pt; font-weight: bold; text-transform: uppercase; }
+.doc-motto-sub { font-size: 12pt; font-weight: bold; }
+.doc-rule-short { width: 42%; height: 1px; background: #000000; margin: 3pt auto 4pt auto; }
+.doc-so-qd { font-size: 11.5pt; margin-top: 4pt; }
+.doc-date-ital { font-size: 11.5pt; font-style: italic; margin-top: 4pt; }
+.doc-title-center { text-align: center; margin: 12pt 0 10pt 0; }
+.doc-title-main { font-size: 14pt; font-weight: bold; text-transform: uppercase; margin: 0; }
+.doc-title-sub { font-size: 12pt; font-weight: bold; font-style: italic; margin: 3pt 0 0 0; }
+.doc-auth-line { text-align: center; font-size: 12.5pt; font-weight: bold; text-transform: uppercase; margin: 8pt 0; }
+.doc-cancu p { margin: 2pt 0; font-style: italic; text-align: justify; text-indent: 22pt; font-size: 12pt; }
+.doc-dieu p { margin: 4pt 0; text-align: justify; font-size: 12pt; }
+.doc-dieu .indent { text-indent: 22pt; }
+.doc-bullets { margin: 4pt 0 6pt 18pt; padding: 0; list-style: none; }
+.doc-bullets li { margin: 2pt 0; font-size: 12pt; }
+.doc-sign-table { margin-top: 16pt; }
+.doc-sign-table td { vertical-align: top; font-size: 11.5pt; }
+.doc-sign-right { text-align: center; width: 48%; }
+.bm02-title { text-align: center; margin: 6pt 0; }
+.bm02-title h2 { font-size: 12.5pt; font-weight: bold; text-transform: uppercase; margin: 0; }
+.bm02-title p { font-size: 10pt; font-style: italic; margin: 2pt 0 0 0; }
+.bm02-info { font-size: 10pt; margin-bottom: 6pt; }
+.bm02-info p { margin: 2pt 0; }
+.bm02-table th, .bm02-table td { border: 1px solid #000000; padding: 3.5pt 4pt; vertical-align: top; font-size: 9pt; }
+.bm02-table th { text-align: center; font-weight: bold; background: #f2f2f2; }
+.bm02-table .tr-axis td { font-weight: bold; background: #f4f4f4; }
+.bm02-table .tr-total td { font-weight: bold; background: #e6e6e6; }
+.bm02-note { font-size: 9pt; font-style: italic; margin-top: 6pt; text-align: justify; }
+.bm02-sign-table { margin-top: 10pt; }
+.bm02-sign-table td { width: 33.33%; text-align: center; vertical-align: top; font-size: 10pt; }
+@media screen {
+  .Section1 { width: 210mm; margin: 12px auto; padding: 18mm 18mm 18mm 24mm; border: 1px solid #ccc; }
+  .Section2 { width: 297mm; margin: 12px auto; padding: 12mm 14mm 14mm 14mm; border: 1px solid #ccc; }
+}
+@media print {
+  .Section1, .Section2 { width: auto; margin: 0; padding: 0; border: 0; }
+}
+</style>
+</head>
+<body>
+  <div class="Section1">${p1Html}</div>
+  <br clear="all" class="page-break" style="mso-special-character:line-break;page-break-before:always">
+  <div class="Section2">${p2Html}</div>
+</body>
+</html>`;
+}
+
+function triggerUniversalDownload(content, shimMime, blobMime, filename) {
+  let usedShim = false;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    try {
+      window.notebookAppApi.triggerFileDownload({
+        content,
+        contentType: shimMime,
+        encoding: `UTF-8`,
+        filename
+      });
+      usedShim = true;
+    } catch (e) {
+      usedShim = false;
+    }
+  }
+  if (!usedShim) {
+    const blob = new Blob([content], { type: blobMime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+
+function exportWordDoc() {
+  const html = buildWordCompatibleHtml(true);
+  const fn = `${getExportBaseFilename()}.doc`;
+  // Mandatory Studio channel: text/plain UTF-8 with BOM + Blob application/msword fallback
+  triggerUniversalDownload(html, `text/plain`, `application/msword;charset=utf-8`, fn);
+  showStatus(`Đã xuất file Word (${fn}) chuẩn 2 khổ A4 đứng/ngang, font Times New Roman.`, `success`);
+}
+
+function exportExcelCsv() {
+  const tasks = getBaseTaskList().filter(t => t.enabled);
+  const totals = getAxisTotals(tasks);
+  const info = getResolvedInfo();
+  const csvEsc = v => `"${String(v || ``).replace(/"/g, `""`)}"`;
+
+  const lines = [
+    [csvEsc(`TRƯỜNG THPT NHO QUAN B — BIỂU MẪU 02 GIAO NHIỆM VỤ KPI (2026-2027)`)],
+    [csvEsc(`Họ và tên`), csvEsc(appState.fullname), csvEsc(`Đơn vị`), csvEsc(info.dept), csvEsc(`Vị trí`), csvEsc(info.roleLabel)],
+    [csvEsc(`Kỳ theo dõi`), csvEsc(info.period), csvEsc(`Số QĐ`), csvEsc(appState.qdNumber), csvEsc(`Ngày giao`), csvEsc(appState.assignDate)],
+    [csvEsc(`TT`), csvEsc(`Mã sản phẩm`), csvEsc(`Trục`), csvEsc(`Nhiệm vụ`), csvEsc(`Trọng tâm (*)`), csvEsc(`Sản phẩm đầu ra`), csvEsc(`Số lượng (20%)`), csvEsc(`Chất lượng (65%)`), csvEsc(`Tiến độ (15%)`), csvEsc(`Minh chứng`), csvEsc(`Điểm giao`)]
+  ];
+  tasks.forEach((t, i) => {
+    lines.push([
+      i + 1, csvEsc(t.code), csvEsc(t.axis), csvEsc(t.name), csvEsc(t.star ? `*` : ``),
+      csvEsc(t.out), csvEsc(t.sl), csvEsc(t.cl), csvEsc(t.td), csvEsc(t.ev), formatVn(t.pts)
+    ]);
+  });
+  lines.push([csvEsc(`TỔNG CỘNG`), ``, ``, csvEsc(`6 trục (T1=25; T2=10; T3=10; T4=10; T5=8; T6=7)`), ``, ``, ``, ``, ``, ``, formatVn(totals.total)]);
+
+  const csv = `\uFEFF` + lines.map(r => r.join(`,`)).join(`\r\n`);
+  const fn = `${getExportBaseFilename()}.csv`;
+  triggerUniversalDownload(csv, `text/csv`, `text/csv;charset=utf-8`, fn);
+  showStatus(`Đã xuất bảng Biểu mẫu 02 ra tệp Excel (${fn}).`, `success`);
+}
+
+function exportPrintHtml() {
+  const html = buildWordCompatibleHtml(false);
+  const fn = `${getExportBaseFilename()}_In_A4.html`;
+  triggerUniversalDownload(html, `text/plain`, `text/html;charset=utf-8`, fn);
+  showStatus(`Đã tải bản HTML in A4 (${fn}). Mở tệp và nhấn Ctrl+P để in hoặc lưu PDF 2 khổ giấy chuẩn.`, `success`);
+}
+
+function printDocument() {
+  window.print();
+}
+
+async function copyToWord() {
+  const p1 = document.getElementById(`doc-page-1`);
+  const p2 = document.getElementById(`doc-page-2`);
+  if (!p1 || !p2) return;
+  const combinedHtml = `<div>${p1.innerHTML}</div><hr><div>${p2.innerHTML}</div>`;
+  const plainText = `${p1.innerText}\n\n---\n\n${p2.innerText}`;
+
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([combinedHtml], { type: `text/html` }),
+        'text/plain': new Blob([plainText], { type: `text/plain` })
+      });
+      await navigator.clipboard.write([item]);
+      showStatus(`Đã sao chép toàn bộ Quyết định và Biểu mẫu 02 vào bộ nhớ tạm. Hãy dán (Ctrl+V) vào Microsoft Word.`, `success`);
+      return;
+    }
+  } catch (e) {
+    // fallback below
+  }
+
+  try {
+    const temp = document.createElement(`div`);
+    temp.innerHTML = combinedHtml;
+    temp.style.position = `fixed`;
+    temp.style.left = `-9999px`;
+    document.body.appendChild(temp);
+    const range = document.createRange();
+    range.selectNodeContents(temp);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand(`copy`);
+    sel.removeAllRanges();
+    document.body.removeChild(temp);
+    showStatus(`Đã sao chép nội dung văn bản vào bộ nhớ tạm để dán vào Word.`, `success`);
+  } catch (err) {
+    showStatus(`Trình duyệt trong khung xem trước chặn clipboard trực tiếp. Vui lòng dùng nút "Tải file Word (.doc)".`, `error`);
+  }
+}
+
+// ============================================================
+// 7. UTILITIES & SHIM PERSISTENCE
+// ============================================================
+function formatVn(num) {
+  return Number(num || 0).toFixed(2).replace(`.`, `,`);
+}
+
+function esc(str) {
+  return String(str || ``)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // ignore transient state errors
+    }
+  }
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object` && saved.role) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (e) {
+    // fallback to defaults
+  }
+
+  syncInputsFromState();
+  // Ensure initial balance sums to exact 70.00
+  const tasks = getBaseTaskList();
+  const totals = getAxisTotals(tasks);
+  if (Math.abs(totals.total - 70) > 0.01) {
+    rebalanceAllAxes(false);
+  } else {
+    renderAll();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
